@@ -3,9 +3,6 @@ import { ProductCard } from "@/components/commerce/product-card";
 import { StorefrontShell } from "@/components/layout/storefront-shell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Field } from "@/components/ui/field";
-import { SelectField } from "@/components/ui/select-field";
-import { TextareaField } from "@/components/ui/textarea-field";
 import { products } from "@/domain/catalog";
 
 export const metadata: Metadata = {
@@ -119,39 +116,6 @@ export default function DesignSystemPage() {
           </div>
         </section>
 
-        <section>
-          <h2 className="font-display text-forest text-3xl leading-tight tracking-[-0.02em]">
-            Form fields
-          </h2>
-          <div className="border-border mt-5 grid gap-5 rounded-[var(--radius-lg)] border bg-white p-6 md:grid-cols-2">
-            <Field label="Default field" name="demo-default" placeholder="Enter a value" />
-            <Field
-              label="Field with hint"
-              name="demo-hint"
-              placeholder="0712 345 678"
-              hint="Hints explain the expected format."
-            />
-            <Field
-              label="Field with error"
-              name="demo-error"
-              defaultValue="07"
-              error="Enter a Kenyan mobile number."
-            />
-            <SelectField label="Select field" name="demo-select" defaultValue="collection">
-              <option value="collection">Collection from the yard</option>
-              <option value="delivery-quote">Request a delivery quote</option>
-            </SelectField>
-            <div className="md:col-span-2">
-              <TextareaField
-                label="Textarea field"
-                name="demo-textarea"
-                rows={3}
-                placeholder="Project notes"
-                hint="Use for longer context such as delivery instructions."
-              />
-            </div>
-          </div>
-        </section>
 
         <section>
           <h2 className="font-display text-forest text-3xl leading-tight tracking-[-0.02em]">

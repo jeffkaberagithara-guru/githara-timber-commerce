@@ -2,47 +2,39 @@
 
 **Materials for things that last.**
 
-A timber and wood-materials commerce platform designed for retail customers, trade buyers and physical yard operations in Nairobi, Kenya.
+A curated public showcase for a premium timber and wood-materials brand concept, designed for Nairobi, Kenya.
 
-Project author / product direction: **Jeff Kabera Githara — Web Developer · Software Engineer**
+> **Public portfolio showcase.** This repository is a design/frontend demonstration. No accounts, no personal-data collection, no checkout, no payments, and no real transactions.
 
-## Project status
+**Concept & engineering:** Jeff Kabera Githara — Web Developer · Software Engineer  
+Portfolio: https://jeffkaberagitharaportfolio.vercel.app/  
+GitHub: https://github.com/jeffkaberagithara-guru
 
-**In progress.** Brand identity and product/UX specifications were established before this repository scaffold. Application implementation started 2026-12-02. This README describes currently implemented work honestly; planned work is listed separately.
+## What this is
 
-### Implemented
+Githara / The Material Atelier is a polished, art-directed public showcase that explores how a sophisticated timber merchant could present materials online: editorial composition, clear specifications, calm motion, and responsive product browsing.
 
-- Next.js App Router + TypeScript + Tailwind scaffold.
-- Safety/docs foundation: implementation plan, progress log, security/contribution guidance, CI workflow, issue/PR templates.
-- Local environment variable template with placeholders only.
-- Githara brand tokens, fonts, layout shell and reusable UI primitives.
-- Storefront routes: `/shop`, `/categories/[slug]`, `/products/[slug]`, `/cart`, `/checkout`, `/checkout/confirmation`.
-- Typed demo domain: integer money, catalogue, unit pricing, timber volume/area helpers, cart resolution and checkout validation.
-- Server-validated cookie cart and demo checkout/quote-request shell. No payment is taken, no stock is reserved and no messages are sent.
-- Noindex internal design-system showcase at `/design-system`.
-- Unit tests for money, pricing, cart and checkout validation (`npm test`).
+## What works
 
-### Planned / configurable
+- Editorial homepage and brand-led visual system (tokens, typography, layout primitives).
+- Public routes: `/`, `/shop`, `/categories/[slug]`, `/products/[slug]`, `/materials`, `/projects`, `/journal`, `/about`, `/trade` (concept), `/services` (concept), `/cart` (demo bag), `/search`.
+- Curated local demo catalogue with typed product data (no backend).
+- Local client-side browsing: category navigation, search, filters, sorting, and product detail pages.
+- Temporary in-browser demo bag (React state only). It resets on refresh and does not submit orders or personal information.
+- Noindex internal design reference at `/design-system`.
 
-- Variant-aware catalogue, search/filter and persisted orders.
-- Trade portal, POS, inventory, procurement, order management and reporting.
-- Supabase Auth/database/storage integration and RLS.
-- Payment, eTIMS and notification adapters.
-- Integration and E2E test suites; production deployment.
+## Intentionally not included (by design)
 
-## Product overview
-
-Githara Timber Co. is a stock-owning timber and wood-materials merchant with a physical yard, public storefront, trade purchasing portal and staff operations tools. The platform uses one business data model for products, units, prices, stock, orders and fulfilment.
-
-## Experiences
-
-- **Githara Shop** — product discovery, accurate specifications, cart, checkout and order tracking.
-- **Githara Trade** — trade access, negotiated pricing where approved, quotations and repeat purchasing.
-- **Githara Operations** — POS, inventory, procurement, order fulfilment, reporting and administration.
+- Sign-up/sign-in, accounts, profiles, or customer databases.
+- Checkout, order submission, payments, M-Pesa/card integrations.
+- Contact/quote/newsletter/review/comment/upload forms or any personal-data collection.
+- Admin/POS/inventory/procurement/operations back office.
+- Supabase/production database/auth/user-submission APIs.
+- Analytics or tracking pixels by default.
 
 ## Local development
 
-Prerequisites: Node.js 24 (or 22.18+ with native TypeScript support) and npm. The unit tests use Node's built-in test runner to execute TypeScript directly.
+Prerequisites: Node.js 20+ and npm.
 
 ```powershell
 npm install
@@ -50,8 +42,6 @@ npm run dev
 ```
 
 Open `http://localhost:3000`.
-
-Because the user-level `.npmrc` may restrict install scripts, dependency installation in the development environment used `npm install --ignore-scripts`. A normal `npm install` should work in a clean environment.
 
 ## Quality commands
 
@@ -62,30 +52,20 @@ npm test
 npm run build
 ```
 
-Unit tests currently cover money arithmetic, unit pricing, cart resolution and checkout validation. Storefront pages and the demo checkout action have also been smoke-tested over HTTP; integration and browser E2E suites are not yet implemented.
+## Demo data & safety
 
-## Environment
+- All product records, prices, and availability states are **fictional/illustrative** demo data.
+- No real customer, supplier, stock, or financial data is included.
+- No secrets are committed. `.env.example` contains placeholders only.
 
-See `.env.example`. Copy to `.env.local` and add values only for the services you are configuring. Never commit real credentials, customer data, supplier data or business exports.
+## Documentation
 
-## Architecture and documentation
-
-- Implementation plan: `docs/engineering/IMPLEMENTATION-PLAN.md`
+- Design/implementation plan: `docs/engineering/DESIGN-IMPLEMENTATION-PLAN.md`
 - Progress log: `docs/engineering/PROGRESS.md`
-- Public repository strategy: `docs/engineering/PUBLIC-REPOSITORY-STRATEGY.md`
-- Architecture/data docs: `docs/architecture/`
-
-## Security and demo data
-
-No secrets or real customer/supplier/business records are committed. All demo records must be fictional and labelled illustrative. Production credentials belong in server-only environment variables and must never be exposed through `NEXT_PUBLIC_*`.
-
-The cart and demo-order cookies are `httpOnly`, short-lived demo state. They are not a database, do not reserve stock and can be cleared at any time. Do not treat them as production order storage.
+- Public showcase strategy: `docs/engineering/PUBLIC-REPOSITORY-STRATEGY.md`
+- Asset credits: `docs/design/ASSET-CREDITS.md`
+- Screenshots: `docs/screenshots/`
 
 ## Licence
 
 No licence has been selected. Public visibility does not grant reuse rights. Ask the owner before reuse or redistribution.
-
-## Links
-
-- GitHub: <https://github.com/jeffkaberagithara-guru>
-- Portfolio: <https://jeffkaberagitharaportfolio.vercel.app/>
