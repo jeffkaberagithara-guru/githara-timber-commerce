@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 72" fill="none" role="img" aria-label="Githara Timber Co.">
+  <g transform="translate(0,4)">
+    <circle cx="32" cy="32" r="28" stroke="#192B25" stroke-width="3.5"/>
+    <path d="M49.5 32v10.7C45.37 47.6 39.1 50.5 32 50.5 21.78 50.5 13.5 42.22 13.5 32S21.78 13.5 32 13.5c6.2 0 11.68 3.04 15.04 7.72l-2.5 1.75A15.45 15.45 0 0032 16.5C23.44 16.5 16.5 23.44 16.5 32S23.44 47.5 32 47.5c5.74 0 10.78-3.13 13.5-7.78V35H34v-3h15.5z" fill="#192B25"/>
+    <path d="M22 32c0-5.52 4.48-10 10-10 2.76 0 5.26 1.12 7.07 2.93" stroke="#B9875D" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <text x="78" y="38" fill="#192B25" font-family="Manrope, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="0.5">GITHARA</text>
+  <text x="79" y="54" fill="#76533E" font-family="Manrope, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="3.2">TIMBER CO.</text>
+</svg>
