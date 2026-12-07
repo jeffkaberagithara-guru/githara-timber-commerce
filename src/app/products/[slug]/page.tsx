@@ -69,134 +69,101 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   return (
     <StorefrontShell>
-      <section className="container-editorial py-8 sm:py-10">
-        <nav
-          aria-label="Breadcrumb"
-          className="text-muted flex flex-wrap items-center gap-1 text-sm"
-        >
-          <Link href="/shop" className="hover:text-forest hover:underline">
-            Shop
-          </Link>
-          <ChevronRight className="h-4 w-4" aria-hidden />
-          <Link
-            href={`/categories/${product.categorySlug}`}
-            className="hover:text-forest hover:underline"
-          >
+      <section className="container-editorial py-6 sm:py-8">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.1em] text-muted uppercase">
+          <Link href="/shop" className="transition-colors hover:text-forest">Shop</Link>
+          <ChevronRight className="h-3 w-3" aria-hidden />
+          <Link href={`/categories/${product.categorySlug}`} className="transition-colors hover:text-forest">
             {product.categoryName}
           </Link>
-          <ChevronRight className="h-4 w-4" aria-hidden />
+          <ChevronRight className="h-3 w-3" aria-hidden />
           <span className="text-forest">{product.name}</span>
         </nav>
       </section>
 
-      <section className="container-shell grid gap-10 pb-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-        <div className="space-y-4">
-          <div className="border-border bg-subtle-surface relative aspect-[4/3] overflow-hidden rounded-[var(--radius-xl)] border">
+      <section className="container-editorial grid gap-10 pb-16 lg:grid-cols-12 lg:items-start lg:gap-12 lg:pb-24">
+        <div className="space-y-4 lg:col-span-7">
+          <div className="relative aspect-[4/5] overflow-hidden bg-[#e8e2d7] sm:aspect-[4/3]">
             <Image
               src={product.image}
               alt={`${product.name} demo product image`}
               fill
               priority
               className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 55vw"
+              sizes="(max-width: 1024px) 100vw, 58vw"
             />
-            <div className="absolute right-4 bottom-4 left-4 rounded-[var(--radius-md)] border border-white/50 bg-white/90 p-3 backdrop-blur">
-              <p className="text-walnut text-[11px] font-bold tracking-[0.08em] uppercase">
-                Illustrative demo image
-              </p>
-              <p className="text-forest mt-1 text-xs leading-5">
-                Replace with verified product photography before commercial use.
-              </p>
+            <div className="absolute left-4 top-4 sm:left-6 sm:top-6">
+              <div className="border border-white/20 bg-forest/78 px-3 py-2 backdrop-blur-sm">
+                <p className="font-mono text-[9px] tracking-[0.14em] text-oak uppercase">Demo image</p>
+              </div>
             </div>
           </div>
-          <div className="grid gap-3 sm:grid-cols-3">
-            <div className="border-border rounded-[var(--radius-md)] border bg-white p-3">
-              <Ruler className="text-walnut h-4 w-4" aria-hidden />
-              <p className="text-forest mt-2 text-xs font-semibold">Unit stated</p>
-              <p className="text-muted mt-1 text-xs leading-5">
-                Price always shows its selling unit.
-              </p>
+          <div className="grid gap-px border border-border bg-border sm:grid-cols-3">
+            <div className="bg-ivory p-4">
+              <Ruler className="h-4 w-4 text-walnut" aria-hidden />
+              <p className="mt-3 text-[13px] font-semibold text-forest">Unit stated</p>
+              <p className="mt-1 text-xs leading-5 text-muted">Price always shows its selling unit.</p>
             </div>
-            <div className="border-border rounded-[var(--radius-md)] border bg-white p-3">
-              <ShieldCheck className="text-walnut h-4 w-4" aria-hidden />
-              <p className="text-forest mt-2 text-xs font-semibold">Stock shown honestly</p>
-              <p className="text-muted mt-1 text-xs leading-5">
-                Quote and low-stock states are explicit.
-              </p>
+            <div className="bg-ivory p-4">
+              <ShieldCheck className="h-4 w-4 text-walnut" aria-hidden />
+              <p className="mt-3 text-[13px] font-semibold text-forest">Stock shown honestly</p>
+              <p className="mt-1 text-xs leading-5 text-muted">Quote and low-stock states are explicit.</p>
             </div>
-            <div className="border-border rounded-[var(--radius-md)] border bg-white p-3">
-              <Truck className="text-walnut h-4 w-4" aria-hidden />
-              <p className="text-forest mt-2 text-xs font-semibold">Fulfilment confirmed</p>
-              <p className="text-muted mt-1 text-xs leading-5">
-                Delivery is quoted; no fee is invented.
-              </p>
+            <div className="bg-ivory p-4">
+              <Truck className="h-4 w-4 text-walnut" aria-hidden />
+              <p className="mt-3 text-[13px] font-semibold text-forest">Fulfilment confirmed</p>
+              <p className="mt-1 text-xs leading-5 text-muted">Delivery is quoted; no fee is invented.</p>
             </div>
           </div>
         </div>
 
-        <div>
-          <p className="text-walnut text-xs font-bold tracking-[0.12em] uppercase">
-            {product.categoryName}
-          </p>
-          <div className="mt-2 flex items-start justify-between gap-4">
-            <h1 className="font-display text-forest text-4xl leading-tight tracking-[-0.02em] sm:text-5xl">
-              {product.name}
-            </h1>
+        <div className="lg:col-span-5 lg:pt-2">
+          <div className="flex items-start justify-between gap-4">
+            <p className="font-mono text-[10px] tracking-[0.16em] text-walnut uppercase">{product.categoryName}</p>
             <Badge tone={availabilityTones[product.availability]}>
               {availabilityLabels[product.availability]}
             </Badge>
           </div>
-          <p className="text-muted mt-2 text-sm">{product.species}</p>
+          <h1 className="font-display mt-4 text-4xl leading-[0.95] tracking-[-0.03em] text-forest sm:text-5xl">
+            {product.name}
+          </h1>
+          <p className="mt-3 font-mono text-[11px] tracking-[0.04em] text-muted">{product.species}</p>
 
-          <p className="text-forest mt-6 font-mono text-3xl font-medium tracking-tight tabular-nums">
-            {formatMoney(product.price)}
-            <span className="text-muted ml-2 font-sans text-sm font-normal">
-              {pricingUnitLabels[product.pricingUnit]}
-            </span>
-          </p>
+          <div className="mt-7 flex items-end gap-3 border-b border-border pb-7">
+            <p className="font-display text-4xl leading-none tracking-[-0.02em] text-forest tabular-nums">
+              {formatMoney(product.price)}
+            </p>
+            <p className="mb-1 text-sm text-muted">{pricingUnitLabels[product.pricingUnit]}</p>
+          </div>
 
-          <p className="text-ink mt-5 text-base leading-7">{product.description}</p>
+          <p className="mt-6 text-[15px] leading-7 text-ink/85">{product.description}</p>
 
-          <dl className="border-border mt-6 grid gap-3 border-y py-5 text-sm sm:grid-cols-2">
-            <div>
-              <dt className="text-muted">SKU</dt>
-              <dd className="text-ink mt-1 font-mono text-xs tabular-nums">{product.sku}</dd>
-            </div>
-            <div>
-              <dt className="text-muted">Dimensions</dt>
-              <dd className="text-ink mt-1 font-mono text-xs tabular-nums">{product.dimensions}</dd>
-            </div>
-            <div>
-              <dt className="text-muted">Species / material</dt>
-              <dd className="text-ink mt-1">{product.species}</dd>
-            </div>
-            <div>
-              <dt className="text-muted">Selling unit</dt>
-              <dd className="text-ink mt-1">{pricingUnitLabels[product.pricingUnit]}</dd>
-            </div>
-            {volumePerUnit > 0 ? (
-              <div>
-                <dt className="text-muted">Approx. volume per unit</dt>
-                <dd className="text-ink mt-1 tabular-nums">{formatVolumeM3(volumePerUnit)}</dd>
+          <dl className="mt-7 border-y border-border">
+            {[
+              ["SKU", product.sku, true],
+              ["Dimensions", product.dimensions, true],
+              ["Species / material", product.species, false],
+              ["Selling unit", pricingUnitLabels[product.pricingUnit], false],
+              ...(volumePerUnit > 0 ? [["Approx. volume / unit", formatVolumeM3(volumePerUnit), false] as const] : []),
+              ...(areaPerUnit > 0 ? [["Approx. area / sheet", formatAreaM2(areaPerUnit), false] as const] : []),
+            ].map(([label, value, mono]) => (
+              <div key={String(label)} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-4 border-b border-border/70 py-3 last:border-0">
+                <dt className="text-[13px] text-muted">{label}</dt>
+                <dd className={mono ? "font-mono text-[12px] tabular-nums text-ink" : "text-[13px] text-ink"}>{value}</dd>
               </div>
-            ) : null}
-            {areaPerUnit > 0 ? (
-              <div>
-                <dt className="text-muted">Approx. area per sheet</dt>
-                <dd className="text-ink mt-1 tabular-nums">{formatAreaM2(areaPerUnit)}</dd>
-              </div>
-            ) : null}
+            ))}
           </dl>
 
-          <p className="border-border text-muted mt-5 rounded-[var(--radius-md)] border bg-[#fbfaf6] p-4 text-sm leading-6">
-            {availabilityNote}
-          </p>
+          <div className="mt-6 border border-border bg-[#fbf9f4] p-4">
+            <p className="font-mono text-[9px] tracking-[0.14em] text-muted uppercase">Availability note</p>
+            <p className="mt-2 text-sm leading-6 text-muted">{availabilityNote}</p>
+          </div>
 
-          <form action={addToCartAction} className="mt-6">
+          <form action={addToCartAction} className="mt-7 border-t border-border pt-7">
             <input type="hidden" name="slug" value={product.slug} />
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
-              <div className="w-full sm:w-32">
-                <label htmlFor="quantity" className="text-forest block text-sm font-semibold">
+              <div className="w-full sm:w-28">
+                <label htmlFor="quantity" className="block font-mono text-[10px] tracking-[0.12em] text-muted uppercase">
                   Quantity
                 </label>
                 <input
@@ -206,27 +173,26 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   min={1}
                   max={MAX_LINE_QUANTITY}
                   defaultValue={1}
-                  className="border-border text-ink mt-2 min-h-12 w-full rounded-[var(--radius-md)] border bg-white px-4 py-3 text-base tabular-nums"
+                  className="mt-2 min-h-12 w-full border border-border bg-white px-4 py-3 font-mono text-sm tabular-nums text-ink"
                 />
               </div>
-              <SubmitButton className="w-full sm:w-auto" pendingLabel="Adding...">
-                {isQuoteBased ? "Add to quote request" : "Add to cart"}
+              <SubmitButton className="w-full sm:flex-1" pendingLabel="Adding...">
+                {isQuoteBased ? "Add to quote request" : "Add to bag"}
               </SubmitButton>
             </div>
           </form>
 
-          <div className="text-muted mt-4 flex flex-col gap-2 text-sm sm:flex-row sm:items-center sm:gap-4">
-            <Button href="/cart" variant="secondary" size="md" className="sm:w-auto">
-              View cart
+          <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+            <Button href="/cart" variant="secondary" size="md" className="sm:flex-1">
+              View bag
             </Button>
-            <Button href={`/categories/${product.categorySlug}`} variant="tertiary" size="md">
+            <Button href={`/categories/${product.categorySlug}`} variant="tertiary" size="md" className="sm:flex-1 sm:justify-center">
               Back to {category?.name ?? product.categoryName}
             </Button>
           </div>
 
-          <p className="text-muted mt-6 text-xs leading-5">
-            Demo product record. Prices, availability and specifications are illustrative and must
-            be verified before commercial use. No payment is taken in this build.
+          <p className="mt-7 text-[11px] leading-5 text-muted">
+            Demo product record. Prices, availability and specifications are illustrative and must be verified before commercial use. No payment is taken in this build.
           </p>
         </div>
       </section>
