@@ -28,7 +28,7 @@ export default function ShopPage() {
           <div className="lg:col-span-5">
             <p className="max-w-md text-[15px] leading-7 text-muted lg:ml-auto">
               Every material is presented with its dimensions, selling unit and availability state.
-              Records shown are illustrative demo data for this development build.
+              Records shown are curated illustrative demo data for this public showcase.
             </p>
           </div>
         </div>
@@ -83,7 +83,7 @@ export default function ShopPage() {
         <div className="mt-14 border border-border bg-[#fbf9f4] p-6 sm:p-7">
           <p className="font-mono text-[10px] tracking-[0.14em] text-muted uppercase">Catalogue note</p>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-muted">
-            These records are fictional demo data. Stock levels, prices, dimensions and availability must be replaced with verified Githara business data before any commercial use. No payment is collected in this build.
+            Curated showcase records. Prices, stock, dimensions and availability are illustrative only. No orders, payments, or personal information are collected.
           </p>
         </div>
       </section>

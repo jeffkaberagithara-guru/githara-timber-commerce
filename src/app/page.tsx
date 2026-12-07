@@ -57,8 +57,8 @@ export default function Home() {
               <Button href="/shop" size="lg">
                 Explore the collection <ArrowRight className="h-4 w-4" />
               </Button>
-              <Button href="/trade" variant="secondary" size="lg">
-                Request a quote
+              <Button href="/about" variant="secondary" size="lg">
+                About the showcase
               </Button>
             </div>
             <div className="mt-12 flex items-end justify-between gap-6 border-t border-border/70 pt-6">
@@ -85,9 +85,9 @@ export default function Home() {
               <div className="absolute inset-0 bg-gradient-to-t from-forest/35 via-transparent to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between gap-4 p-5 sm:p-8">
                 <div className="max-w-xs rounded-[var(--radius-md)] border border-white/20 bg-forest/72 p-4 text-ivory backdrop-blur-sm">
-                  <p className="font-mono text-[10px] tracking-[0.14em] text-oak uppercase">Demo preview</p>
+                  <p className="font-mono text-[10px] tracking-[0.14em] text-oak uppercase">Public showcase</p>
                   <p className="mt-2 text-[13px] leading-6 text-ivory/85">
-                    Illustrative imagery &amp; prices. Verified Githara product data replaces this before launch.
+                    Curated demo imagery &amp; illustrative prices. No orders, payments, or personal data.
                   </p>
                 </div>
                 <div className="hidden items-center gap-3 text-ivory/90 sm:flex">
@@ -164,7 +164,7 @@ export default function Home() {
           </div>
 
           <p className="mt-6 max-w-2xl text-sm leading-6 text-muted">
-            Demo records shown below. Prices, availability and dimensions are illustrative and must be verified against Githara&apos;s actual stock before commercial use.
+            Curated demo records. Prices, availability and dimensions are illustrative and not live commercial offers.
           </p>
 
           <div className="mt-10 grid gap-x-5 gap-y-10 md:grid-cols-2 xl:grid-cols-4">
@@ -266,16 +266,16 @@ export default function Home() {
               For the people who build for a living.
             </h2>
             <p className="mt-6 max-w-xl text-[15px] leading-7 text-muted">
-              Trade accounts for approved contractors, carpenters, designers and organisations. Negotiated pricing, quotations and project lists are permission-controlled and never exposed to unapproved users.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button href="/trade" size="lg">
-                Explore Githara Trade <ArrowRight className="h-4 w-4" />
-              </Button>
-              <Button href="/contact" variant="secondary" size="lg">
-                Contact Githara
-              </Button>
-            </div>
+            A concept view for contractors, carpenters and designers: organised material lists, clear specifications, and project-based selection. Presented as design direction only — no accounts or enquiries are collected.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button href="/trade" size="lg">
+              View the trade concept <ArrowRight className="h-4 w-4" />
+            </Button>
+            <Button href="/projects" variant="secondary" size="lg">
+              Browse project guides
+            </Button>
+          </div>
           </div>
           <div className="border border-border bg-ivory p-7 sm:p-8 lg:col-span-5">
             <p className="font-mono text-[10px] tracking-[0.14em] text-muted uppercase">Trade capabilities</p>
@@ -293,7 +293,7 @@ export default function Home() {
               ))}
             </ul>
             <p className="mt-6 text-xs leading-5 text-muted">
-              Trade pricing is never shown publicly. Access is granted after review.
+              Public showcase only. No registration, pricing accounts, or personal data collection.
             </p>
           </div>
         </div>

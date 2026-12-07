@@ -3,13 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, Ruler, ShieldCheck, Truck } from "lucide-react";
-import { addToCartAction } from "@/app/cart/actions";
 import { ProductCard } from "@/components/commerce/product-card";
 import { StorefrontShell } from "@/components/layout/storefront-shell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { SubmitButton } from "@/components/ui/submit-button";
-import { MAX_LINE_QUANTITY } from "@/domain/cart";
+import { AddToCartForm as AddToBagClient } from "@/components/commerce/add-to-cart-form";
 import {
   availabilityLabels,
   availabilityTones,
@@ -52,7 +50,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
   }
 
   const category = getCategoryBySlug(product.categorySlug);
-  const isQuoteBased = product.availability === "quote-required";
   const relatedProducts = getProductsByCategory(product.categorySlug)
     .filter((item) => item.slug !== product.slug)
     .slice(0, 4);
@@ -61,10 +58,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
     product.size && product.pricingUnit === "sheet" ? calculateAreaM2(product.size, 1) : 0;
 
   const availabilityNote = {
-    "in-stock": "Available for collection or delivery confirmation in this demo.",
-    "low-stock": "Limited demo stock. Confirm the quantity before dispatch.",
-    "quote-required":
-      "Quote-based item. Add it to your request and the specification, price and lead time are confirmed before any order is accepted.",
+    "in-stock": "Shown as in stock for this curated demo. Not live inventory.",
+    "low-stock": "Shown as limited for this curated demo. Not live inventory.",
+    "quote-required": "Shown as specification-led for this curated demo. No quote or order request is collected.",
   }[product.availability];
 
   return (
@@ -159,32 +155,18 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <p className="mt-2 text-sm leading-6 text-muted">{availabilityNote}</p>
           </div>
 
-          <form action={addToCartAction} className="mt-7 border-t border-border pt-7">
-            <input type="hidden" name="slug" value={product.slug} />
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
-              <div className="w-full sm:w-28">
-                <label htmlFor="quantity" className="block font-mono text-[10px] tracking-[0.12em] text-muted uppercase">
-                  Quantity
-                </label>
-                <input
-                  id="quantity"
-                  name="quantity"
-                  type="number"
-                  min={1}
-                  max={MAX_LINE_QUANTITY}
-                  defaultValue={1}
-                  className="mt-2 min-h-12 w-full border border-border bg-white px-4 py-3 font-mono text-sm tabular-nums text-ink"
-                />
-              </div>
-              <SubmitButton className="w-full sm:flex-1" pendingLabel="Adding...">
-                {isQuoteBased ? "Add to quote request" : "Add to bag"}
-              </SubmitButton>
+          <div className="mt-7 border-t border-border pt-7">
+            <p className="font-mono text-[10px] tracking-[0.12em] text-muted uppercase">Demo selection</p>
+            <p className="mt-3 text-sm leading-6 text-muted">Add this material to the temporary demo bag to explore the interface. No order, payment, or personal details are collected.</p>
+            <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+              <AddToBagClient slug={product.slug} />
+              <Button href="/cart" variant="secondary" size="md" className="sm:flex-1">View demo bag</Button>
             </div>
-          </form>
+          </div>
 
           <div className="mt-3 flex flex-col gap-2 sm:flex-row">
             <Button href="/cart" variant="secondary" size="md" className="sm:flex-1">
-              View bag
+              View demo bag
             </Button>
             <Button href={`/categories/${product.categorySlug}`} variant="tertiary" size="md" className="sm:flex-1 sm:justify-center">
               Back to {category?.name ?? product.categoryName}
@@ -192,7 +174,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </div>
 
           <p className="mt-7 text-[11px] leading-5 text-muted">
-            Demo product record. Prices, availability and specifications are illustrative and must be verified before commercial use. No payment is taken in this build.
+            Curated showcase record. Price, availability and specifications are illustrative demo data. No order or personal information is collected.
           </p>
         </div>
       </section>
