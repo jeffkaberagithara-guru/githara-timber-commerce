@@ -2,20 +2,21 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import { Menu, Search, ShoppingBag, X } from "lucide-react";
 import { Wordmark } from "@/components/brand/wordmark";
+import { useCart } from "@/components/cart/cart-provider";
 import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/shop", label: "Shop" },
-  { href: "/shop#departments", label: "Collections" },
+  { href: "/materials", label: "Materials" },
   { href: "/projects", label: "Projects" },
-  { href: "/trade", label: "Githara Trade" },
-  { href: "/services", label: "Services" },
+  { href: "/journal", label: "Journal" },
   { href: "/about", label: "About" },
 ];
 
-export function SiteHeader({ cartCount = 0 }: { cartCount?: number }) {
+export function SiteHeader() {
+  const { itemCount } = useCart();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -37,18 +38,18 @@ export function SiteHeader({ cartCount = 0 }: { cartCount?: number }) {
 
   return (
     <header className="sticky top-0 z-50">
-      <div className="bg-forest text-ivory/90 border-b border-white/10 px-4 py-2.5">
+      <div className="border-b border-white/10 bg-forest px-4 py-2.5 text-ivory/90">
         <div className="container-editorial flex items-center justify-between gap-4 text-[11px] font-medium tracking-[0.08em] uppercase">
-          <p className="hidden sm:block">Nairobi yard &amp; showroom — details confirming</p>
+          <p className="hidden sm:block">A curated study in timber, material &amp; craft</p>
           <p className="mx-auto text-center sm:mx-0 sm:text-right">
-            <span className="text-oak">Demo catalogue</span>
-            <span className="text-ivory/50"> · prices illustrative</span>
+            <span className="text-oak">Public showcase</span>
+            <span className="text-ivory/50"> · no orders or personal data collected</span>
           </p>
         </div>
       </div>
       <div
         className={cn(
-          "border-b border-border/80 bg-ivory/96 backdrop-blur supports-[backdrop-filter]:bg-ivory/90 transition-[padding] duration-300",
+          "border-b border-border/80 bg-ivory/96 backdrop-blur transition-[padding] duration-300 supports-[backdrop-filter]:bg-ivory/90",
           scrolled ? "py-0" : "py-1",
         )}
       >
@@ -73,26 +74,19 @@ export function SiteHeader({ cartCount = 0 }: { cartCount?: number }) {
             <Link
               href="/search"
               className="inline-flex h-11 w-11 items-center justify-center rounded-full text-forest/80 transition-colors hover:bg-forest/5 hover:text-forest"
-              aria-label="Search products"
+              aria-label="Search materials"
             >
               <Search className="h-[18px] w-[18px]" />
             </Link>
             <Link
-              href="/account"
-              className="hidden h-11 w-11 items-center justify-center rounded-full text-forest/80 transition-colors hover:bg-forest/5 hover:text-forest sm:inline-flex"
-              aria-label="Account"
-            >
-              <User className="h-[18px] w-[18px]" />
-            </Link>
-            <Link
               href="/cart"
               className="group ml-1 inline-flex h-11 items-center gap-2.5 rounded-full border border-forest/20 bg-transparent px-4 text-[13px] font-semibold text-forest transition-all hover:border-forest hover:bg-forest hover:text-ivory"
-              aria-label={`Cart, ${cartCount} items`}
+              aria-label={`Demo bag, ${itemCount} items`}
             >
               <ShoppingBag className="h-4 w-4" />
-              <span className="hidden sm:inline">Bag</span>
+              <span className="hidden sm:inline">Demo bag</span>
               <span className="inline-flex min-w-5 items-center justify-center font-mono text-[11px] tabular-nums text-copper group-hover:text-oak">
-                {cartCount}
+                {itemCount}
               </span>
             </Link>
             <button
@@ -111,10 +105,7 @@ export function SiteHeader({ cartCount = 0 }: { cartCount?: number }) {
 
       <div
         id="mobile-nav"
-        className={cn(
-          "border-b border-border bg-ivory xl:hidden",
-          open ? "block" : "hidden",
-        )}
+        className={cn("border-b border-border bg-ivory xl:hidden", open ? "block" : "hidden")}
       >
         <nav aria-label="Mobile primary" className="container-editorial grid gap-0 py-3">
           {navItems.map((item, i) => (
@@ -128,20 +119,20 @@ export function SiteHeader({ cartCount = 0 }: { cartCount?: number }) {
               <span className="text-[15px] font-semibold">{item.label}</span>
             </Link>
           ))}
-          <div className="mt-2 flex gap-3 pt-3 sm:hidden">
-            <Link
-              href="/account"
-              className="inline-flex min-h-11 flex-1 items-center justify-center rounded-[var(--radius-md)] border border-border text-sm font-semibold text-forest"
-              onClick={() => setOpen(false)}
-            >
-              Account
-            </Link>
+          <div className="mt-2 flex gap-3 pt-3">
             <Link
               href="/search"
               className="inline-flex min-h-11 flex-1 items-center justify-center rounded-[var(--radius-md)] border border-border text-sm font-semibold text-forest"
               onClick={() => setOpen(false)}
             >
               Search
+            </Link>
+            <Link
+              href="/cart"
+              className="inline-flex min-h-11 flex-1 items-center justify-center rounded-[var(--radius-md)] border border-border text-sm font-semibold text-forest"
+              onClick={() => setOpen(false)}
+            >
+              Demo bag ({itemCount})
             </Link>
           </div>
         </nav>

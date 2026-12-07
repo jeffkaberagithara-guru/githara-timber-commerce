@@ -14,23 +14,22 @@ const groups = [
     ],
   },
   {
-    title: "Trade & services",
+    title: "Studio",
     links: [
-      ["Githara Trade", "/trade"],
-      ["Request a quote", "/trade/quotes/new"],
-      ["Services", "/services"],
+      ["Materials", "/materials"],
       ["Projects", "/projects"],
-      ["Contact", "/contact"],
+      ["Journal", "/journal"],
+      ["Trade concept", "/trade"],
+      ["About", "/about"],
     ],
   },
   {
-    title: "Information",
+    title: "Showcase",
     links: [
-      ["Delivery & collection", "/delivery"],
-      ["Returns & quality", "/returns"],
-      ["Help centre", "/help"],
-      ["Privacy", "/privacy"],
-      ["Terms", "/terms"],
+      ["Demo bag", "/cart"],
+      ["Search", "/search"],
+      ["Privacy note", "/privacy"],
+      ["Terms note", "/terms"],
     ],
   },
 ];
@@ -43,8 +42,8 @@ export function SiteFooter() {
           <div className="lg:col-span-4">
             <Wordmark tone="light" />
             <p className="mt-6 max-w-sm text-[15px] leading-7 text-ivory/72">
-              Premium timber and wood materials for retail, trade and yard operations in Nairobi,
-              Kenya. Built on clear specification, honest availability and dependable fulfilment.
+              A curated public showcase of timber and wood materials. Built to demonstrate
+              premium product design, material storytelling, and frontend craft.
             </p>
             <div className="mt-8 space-y-2 border-t border-white/10 pt-6">
               <p className="font-mono text-[10px] tracking-[0.16em] text-oak uppercase">The Material Atelier</p>
@@ -79,11 +78,11 @@ export function SiteFooter() {
 
       <div className="container-editorial flex flex-col gap-4 py-5 text-[11px] leading-5 text-ivory/45 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1">
-          <p>© 2026 Githara Timber Co. Development build — not a production service.</p>
-          <p>Prices, stock and product records shown are illustrative demo data until verified.</p>
+          <p>© 2026 Githara Timber Co. Public portfolio showcase — not a live store.</p>
+          <p>No accounts, no checkout, no payments, and no personal information collected.</p>
         </div>
         <p>
-          Built by{" "}
+          Concept &amp; engineering by{" "}
           <a
             href="https://jeffkaberagitharaportfolio.vercel.app/"
             className="text-ivory/70 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white"
