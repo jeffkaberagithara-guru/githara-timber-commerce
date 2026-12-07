@@ -39,7 +39,7 @@ export type Category = {
 export const availabilityLabels: Record<Availability, string> = {
   "in-stock": "In stock",
   "low-stock": "Low stock",
-  "quote-required": "Quote required",
+  "quote-required": "Specification-led",
 };
 
 export const availabilityTones: Record<Availability, AvailabilityTone> = {
