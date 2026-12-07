@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const services = [
   { icon: Scissors, title: "Cutting & preparation", text: "A production service could support cut-to-size work with confirmed tolerances and yield." },
   { icon: Ruler, title: "Material guidance", text: "Selecting species, boards and dimensions should be based on application and constraints." },
-  { icon: Truck, title: "Delivery coordination", text: "Real delivery would be quoted by location, load and access — never guessed at checkout." },
+  { icon: Truck, title: "Delivery coordination", text: "Real delivery would be confirmed by location, load and access — never guessed in a demo." },
   { icon: TreePine, title: "Sourcing", text: "Special specifications can be sourced with clear lead times and documented alternatives." },
 ];
 

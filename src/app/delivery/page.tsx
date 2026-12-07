@@ -11,7 +11,7 @@ export default function DeliveryPage() {
       <section className="container-editorial py-14 lg:py-16">
         <div className="max-w-3xl space-y-5 text-[15px] leading-7 text-muted">
           <p><span className="font-semibold text-forest">Collection.</span> In a live system, collection would be arranged after order confirmation with clear yard details.</p>
-          <p><span className="font-semibold text-forest">Delivery.</span> Delivery would be quoted by location, load and access — never invented at checkout.</p>
+          <p><span className="font-semibold text-forest">Delivery.</span> Delivery would be confirmed by location, load and access — never invented or charged here.</p>
           <p><span className="font-semibold text-forest">No live fulfilment.</span> This showcase collects no addresses and creates no delivery requests.</p>
         </div>
       </section>
