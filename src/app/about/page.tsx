@@ -21,7 +21,7 @@ export default function AboutPage() {
           <h2 className="font-display mt-4 text-4xl leading-[1.0] tracking-[-0.03em] text-forest">A merchant you can trust at the detail level.</h2>
         </div>
         <div className="space-y-5 text-[15px] leading-7 text-muted lg:col-span-6 lg:col-start-7">
-          <p>Timber buying goes wrong in the details — the wrong unit, an unclear grade, a size that doesn't match the job, stock that was never actually available. Githara is designed to remove that friction.</p>
+          <p>Timber buying goes wrong in the details — the wrong unit, an unclear grade, a size that doesn&apos;t match the job, stock that was never actually available. Githara is designed to remove that friction.</p>
           <p>We serve retail buyers, contractors, furniture makers and interior specialists with materials that are described honestly and priced with their selling unit made visible.</p>
           <p className="border-l-2 border-copper/40 pl-5 text-forest">
             This website is a development build. Business details, product records and imagery shown as demo will be replaced with verified Githara information before commercial use.
