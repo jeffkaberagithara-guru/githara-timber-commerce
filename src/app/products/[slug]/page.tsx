@@ -60,7 +60,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const availabilityNote = {
     "in-stock": "Shown as in stock for this curated demo. Not live inventory.",
     "low-stock": "Shown as limited for this curated demo. Not live inventory.",
-    "quote-required": "Shown as specification-led for this curated demo. No quote or order request is collected.",
+    "quote-required": "Shown as specification-led for this curated demo. No request or order is collected.",
   }[product.availability];
 
   return (
@@ -89,7 +89,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <div className="bg-ivory p-4">
               <ShieldCheck className="h-4 w-4 text-walnut" aria-hidden />
               <p className="mt-3 text-[13px] font-semibold text-forest">Stock shown honestly</p>
-              <p className="mt-1 text-xs leading-5 text-muted">Quote and low-stock states are explicit.</p>
+              <p className="mt-1 text-xs leading-5 text-muted">Availability states are shown clearly.</p>
             </div>
             <div className="bg-ivory p-4">
               <Truck className="h-4 w-4 text-walnut" aria-hidden />
