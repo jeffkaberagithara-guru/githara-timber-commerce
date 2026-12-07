@@ -7,7 +7,7 @@ import { ProductCard } from "@/components/commerce/product-card";
 import { StorefrontShell } from "@/components/layout/storefront-shell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { AddToCartForm as AddToBagClient } from "@/components/commerce/add-to-cart-form";
+import { ProductPurchasePanel } from "@/components/commerce/product-purchase-panel";
 import {
   availabilityLabels,
   availabilityTones,
@@ -108,7 +108,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <div className="bg-ivory p-4">
               <Truck className="h-4 w-4 text-walnut" aria-hidden />
               <p className="mt-3 text-[13px] font-semibold text-forest">Fulfilment confirmed</p>
-              <p className="mt-1 text-xs leading-5 text-muted">Delivery is quoted; no fee is invented.</p>
+              <p className="mt-1 text-xs leading-5 text-muted">Delivery is confirmed case by case; no fee is invented.</p>
             </div>
           </div>
         </div>
@@ -155,20 +155,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <p className="mt-2 text-sm leading-6 text-muted">{availabilityNote}</p>
           </div>
 
-          <div className="mt-7 border-t border-border pt-7">
-            <p className="font-mono text-[10px] tracking-[0.12em] text-muted uppercase">Demo selection</p>
-            <p className="mt-3 text-sm leading-6 text-muted">Add this material to the temporary demo bag to explore the interface. No order, payment, or personal details are collected.</p>
-            <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-              <AddToBagClient slug={product.slug} />
-              <Button href="/cart" variant="secondary" size="md" className="sm:flex-1">View demo bag</Button>
-            </div>
-          </div>
+          <ProductPurchasePanel
+            slug={product.slug}
+            options={[product.dimensions, "Custom cut (concept)", "Sample piece (concept)"]}
+          />
 
-          <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-            <Button href="/cart" variant="secondary" size="md" className="sm:flex-1">
-              View demo bag
-            </Button>
-            <Button href={`/categories/${product.categorySlug}`} variant="tertiary" size="md" className="sm:flex-1 sm:justify-center">
+          <div className="mt-4">
+            <Button href={`/categories/${product.categorySlug}`} variant="tertiary" size="md" className="px-0 sm:justify-start">
               Back to {category?.name ?? product.categoryName}
             </Button>
           </div>

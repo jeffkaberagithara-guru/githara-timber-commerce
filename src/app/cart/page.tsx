@@ -13,14 +13,12 @@ import { formatMoney, moneyFromMinor } from "@/domain/money";
 const MAX_LINE_QUANTITY = 99;
 
 export default function CartPage() {
-  const { lines, updateQuantity, removeItem, clear } = useCart();
-  const resolved = lines
-    .map((line) => {
-      const product = getProductBySlug(line.slug);
-      if (!product) return null;
-      return { product, quantity: line.quantity, lineTotal: moneyFromMinor(product.price.minor * line.quantity) };
-    })
-    .filter((x): x is NonNullable<typeof x> => x !== null);
+  const { items, updateQuantity, removeItem, clear } = useCart();
+  const resolved = items.flatMap((line) => {
+    const product = getProductBySlug(line.slug);
+    if (!product) return [];
+    return [{ product, quantity: line.quantity, option: line.option, finish: line.finish, lineTotal: moneyFromMinor(product.price.minor * line.quantity) }];
+  });
 
   const itemCount = resolved.reduce((s, l) => s + l.quantity, 0);
   const subtotalMinor = resolved.reduce((s, l) => s + l.lineTotal.minor, 0);
@@ -57,7 +55,7 @@ export default function CartPage() {
           ) : (
             <div className="grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:items-start">
               <div className="space-y-4">
-                {resolved.map(({ product, quantity, lineTotal }) => (
+                {resolved.map(({ product, quantity, lineTotal, option, finish }) => (
                   <article key={product.slug} className="grid gap-4 border border-border bg-white p-4 sm:grid-cols-[120px_1fr]">
                     <Link href={`/products/${product.slug}`} className="relative block aspect-square overflow-hidden bg-[#e8e2d7]">
                       <Image src={product.image} alt={`${product.name} sample image`} fill className="object-cover" sizes="120px" />
@@ -70,6 +68,7 @@ export default function CartPage() {
                             <Link href={`/products/${product.slug}`} className="hover:underline decoration-copper/40 underline-offset-4">{product.name}</Link>
                           </h2>
                           <p className="mt-1 font-mono text-[10px] tabular-nums text-muted">{product.sku}</p>
+                          {(option || finish) && <p className="mt-2 text-[11px] text-muted">Selection: {[option, finish].filter(Boolean).join(" · ")}</p>}
                         </div>
                         <Badge tone={availabilityTones[product.availability]}>{availabilityLabels[product.availability]}</Badge>
                       </div>
