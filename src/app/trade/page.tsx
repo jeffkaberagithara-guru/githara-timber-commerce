@@ -5,29 +5,29 @@ import { PageIntro } from "@/components/layout/page-intro";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Githara Trade",
+  title: "Trade concept",
   description:
-    "Trade purchasing for approved contractors, carpenters, designers and organisations. Demo build — trade accounts require verification before pricing or credit is enabled.",
+    "A showcase concept for professional material sourcing. No trade accounts, registrations, or quote submissions are collected in this public demo.",
 };
 
 const capabilities = [
-  { icon: Layers3, title: "Bulk ordering", text: "Build material lists by project with quantities, units and specifications visible at every step." },
-  { icon: FileText, title: "Formal quotations", text: "Request a documented quote for review. Pricing is confirmed before any order is accepted." },
-  { icon: ListChecks, title: "Cutting lists", text: "Submit project requirements and dimensions for a structured quotation response." },
-  { icon: Repeat, title: "Repeat ordering", text: "Reorder common material sets for active sites once your account is approved." },
+  { icon: Layers3, title: "Bulk material lists", text: "A future trade view can organise project quantities, units and specifications in one place." },
+  { icon: FileText, title: "Specification clarity", text: "Clear dimensions, units and material notes reduce costly ordering mistakes." },
+  { icon: ListChecks, title: "Cutting-list planning", text: "Structured line items make it easier to plan yields and compare options." },
+  { icon: Repeat, title: "Repeat project sets", text: "Common material combinations can be reused across similar project types." },
 ];
 
 export default function TradePage() {
   return (
     <StorefrontShell>
       <PageIntro
-        eyebrow="Githara Trade"
-        title="Professional purchasing, built on material truth."
-        description="For approved contractors, carpenters, designers and organisations. Trade pricing, quotations and project lists are permission-controlled and only enabled after account review."
+        eyebrow="Trade concept"
+        title="Professional sourcing, presented as a concept."
+        description="This page previews how Githara could serve contractors, carpenters and designers. It is a design showcase only — no accounts, no registration, and no quote or personal details are collected."
         actions={
           <>
-            <Button href="/trade/apply" size="lg">Apply for trade access <ArrowRight className="h-4 w-4" /></Button>
-            <Button href="/contact" variant="secondary" size="lg">Talk to Githara</Button>
+            <Button href="/shop" size="lg">Explore materials <ArrowRight className="h-4 w-4" /></Button>
+            <Button href="/projects" variant="secondary" size="lg">View project guides</Button>
           </>
         }
       />
@@ -47,28 +47,18 @@ export default function TradePage() {
       <section className="bg-[#ece7dc]">
         <div className="container-editorial grid gap-10 py-16 lg:grid-cols-12 lg:py-20">
           <div className="lg:col-span-5">
-            <p className="editorial-label text-walnut">How access works</p>
-            <h2 className="font-display mt-4 text-4xl leading-[1.0] tracking-[-0.03em] text-forest">Reviewed before enabled.</h2>
+            <p className="editorial-label text-walnut">Showcase note</p>
+            <h2 className="font-display mt-4 text-4xl leading-[1.0] tracking-[-0.03em] text-forest">Designed for clarity, not transactions.</h2>
           </div>
           <div className="lg:col-span-7">
-            <ol className="divide-y divide-border border-y border-border">
-              {[
-                ["Apply", "Share your business details and the kind of materials you buy."],
-                ["Review", "Githara confirms your account. No trade pricing is shown before approval."],
-                ["Order with clarity", "Request quotes, build lists and place confirmed orders with agreed terms."],
-              ].map(([title, text], i) => (
-                <li key={title} className="grid gap-3 py-6 sm:grid-cols-[auto_1fr] sm:gap-6">
-                  <span className="font-mono text-[11px] tabular-nums tracking-[0.08em] text-copper">0{i + 1}</span>
-                  <div>
-                    <p className="text-base font-semibold text-forest">{title}</p>
-                    <p className="mt-2 text-sm leading-6 text-muted">{text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-6 text-xs leading-5 text-muted">
-              Demo notice: trade account workflows are shown as product direction. No real accounts, credit terms or negotiated prices are active in this build.
-            </p>
+            <div className="border border-border bg-ivory p-7 sm:p-8">
+              <p className="text-[15px] leading-7 text-muted">
+                In a live product, trade workflows would require verified business systems and careful handling of customer data. This public repository intentionally excludes accounts, checkout, payments, and data collection.
+              </p>
+              <p className="mt-5 text-sm leading-6 text-forest">
+                What you can do here: browse curated materials, compare specifications, and explore the interface.
+              </p>
+            </div>
           </div>
         </div>
       </section>

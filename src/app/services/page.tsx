@@ -5,25 +5,25 @@ import { PageIntro } from "@/components/layout/page-intro";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Services",
-  description: "Cutting, sourcing, delivery coordination and material guidance from Githara Timber Co. Services confirmed before work begins.",
+  title: "Services concept",
+  description: "A showcase concept for timber services. No service requests or personal details are collected in this public demo.",
 };
 
 const services = [
-  { icon: Scissors, title: "Cutting & preparation", text: "Cut-to-size support where practical. Measurements, tolerances and yield are confirmed before cutting." },
-  { icon: Ruler, title: "Material guidance", text: "Help choosing species, board types and dimensions based on the job, not guesswork." },
-  { icon: Truck, title: "Delivery coordination", text: "Delivery is quoted by location, load and access. No fee is invented at checkout." },
-  { icon: TreePine, title: "Sourcing", text: "When a specification isn't on hand, we can confirm availability, lead time and alternatives." },
+  { icon: Scissors, title: "Cutting & preparation", text: "A production service could support cut-to-size work with confirmed tolerances and yield." },
+  { icon: Ruler, title: "Material guidance", text: "Selecting species, boards and dimensions should be based on application and constraints." },
+  { icon: Truck, title: "Delivery coordination", text: "Real delivery would be quoted by location, load and access — never guessed at checkout." },
+  { icon: TreePine, title: "Sourcing", text: "Special specifications can be sourced with clear lead times and documented alternatives." },
 ];
 
 export default function ServicesPage() {
   return (
     <StorefrontShell>
       <PageIntro
-        eyebrow="Services"
-        title="Practical support, clearly confirmed."
-        description="Services are scoped and quoted before work begins. We don't promise what the material, schedule or site can't support."
-        actions={<Button href="/contact" size="lg">Discuss a requirement</Button>}
+        eyebrow="Services concept"
+        title="Practical support, shown as a concept."
+        description="This page illustrates how services could be presented in a live product. This public showcase does not accept requests or collect personal information."
+        actions={<Button href="/shop" size="lg">Browse materials</Button>}
       />
       <section className="border-b border-border">
         <div className="container-editorial grid gap-px bg-border sm:grid-cols-2">
@@ -38,7 +38,7 @@ export default function ServicesPage() {
       </section>
       <section className="container-editorial py-12">
         <p className="max-w-2xl text-sm leading-6 text-muted">
-          Demo note: service availability, pricing and lead times are confirmed by Githara directly. This page describes intended service direction, not live offers.
+          Showcase note: service availability, pricing and lead times would be confirmed by the business in a live system. No enquiries are collected here.
         </p>
       </section>
     </StorefrontShell>

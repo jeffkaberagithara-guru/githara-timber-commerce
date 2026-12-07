@@ -1,25 +1,20 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { StorefrontShell } from "@/components/layout/storefront-shell";
 import { PageIntro } from "@/components/layout/page-intro";
 
-export const metadata: Metadata = { title: "Help centre" };
+export const metadata: Metadata = { title: "Help" };
 
 const faqs = [
-  ["Are the prices live?", "No. Prices in this development build are illustrative demo data and must be verified before commercial use."],
-  ["Do you deliver?", "Delivery can be arranged by quote depending on location, load and access. No delivery fee is calculated automatically."],
-  ["Can I buy in bulk?", "Yes — trade and bulk enquiries are handled through Githara Trade after review."],
-  ["Is payment enabled?", "No. This build does not take payments or reserve stock."],
+  ["Is this a real store?", "No. This is a public portfolio showcase. You can browse materials and use a temporary demo bag, but no orders or payments happen."],
+  ["Do you collect my details?", "No. There are no account, checkout, contact, or newsletter forms."],
+  ["Are the prices real?", "No. Prices and availability are illustrative demo data."],
+  ["Can I buy these materials here?", "Not through this showcase. This site demonstrates design and frontend implementation only."],
 ];
 
 export default function HelpPage() {
   return (
     <StorefrontShell>
-      <PageIntro
-        eyebrow="Information"
-        title="Help centre."
-        description="Straight answers about ordering, delivery, trade access and how this demo build behaves."
-      />
+      <PageIntro eyebrow="Showcase note" title="Help." description="Quick answers about how this public demo behaves." />
       <section className="container-editorial py-14 lg:py-16">
         <div className="max-w-3xl divide-y divide-border border-y border-border">
           {faqs.map(([q, a]) => (
@@ -29,7 +24,6 @@ export default function HelpPage() {
             </div>
           ))}
         </div>
-        <p className="mt-8 text-sm text-muted">Need more help? <Link href="/contact" className="font-semibold text-forest underline decoration-copper/40 underline-offset-4">Contact Githara</Link>.</p>
       </section>
     </StorefrontShell>
   );

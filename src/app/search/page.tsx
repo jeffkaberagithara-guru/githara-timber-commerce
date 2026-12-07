@@ -11,13 +11,13 @@ export default function SearchPage() {
       <PageIntro
         eyebrow="Search"
         title="Find the right material."
-        description="Product search will connect to the live catalogue. In this development build, browse the collection directly."
+        description="A full local search experience can be layered onto this curated catalogue. For now, browse the collection by department and product detail."
         actions={<Button href="/shop" size="lg">Browse all materials</Button>}
       />
       <section className="container-editorial py-12">
         <div className="max-w-xl border border-border bg-[#fbf9f4] p-6">
-          <p className="font-mono text-[10px] tracking-[0.14em] text-muted uppercase">Demo build</p>
-          <p className="mt-3 text-sm leading-6 text-muted">Search, filtering and product discovery will be powered by the verified catalogue index in production.</p>
+          <p className="font-mono text-[10px] tracking-[0.14em] text-muted uppercase">Public showcase</p>
+          <p className="mt-3 text-sm leading-6 text-muted">This demo uses a small curated local dataset. No external search service or user data is involved.</p>
         </div>
       </section>
     </StorefrontShell>
