@@ -131,7 +131,7 @@ export const products: Product[] = [
     summary:
       "Planed construction timber for framing, battens and visible interior work where specified.",
     description:
-      "Planed cypress for framing, battens and visible interior work. Sold per linear metre; confirm the required lengths and treatment before checkout.",
+      "Planed cypress for framing, battens and visible interior work. Sold per linear metre; confirm the required lengths and treatment before ordering.",
     dimensions: "50 mm x 100 mm x custom length",
     sku: "GT-CON-CYP-204",
     image: "/images/demo/timber-length.svg",
@@ -204,7 +204,7 @@ export const products: Product[] = [
     availability: "low-stock",
     summary: "Primed skirting profile for interior finishing, sold by the linear metre.",
     description:
-      "Primed MDF skirting for interior finishing. Confirm profile height and run lengths before checkout; cutting and installation are not included in this demo.",
+      "Primed MDF skirting for interior finishing. Confirm profile height and run lengths; this showcase does not include ordering or cutting services.",
     dimensions: "15 mm x 95 mm x custom length",
     sku: "GT-INT-SKT-1595",
     image: "/images/demo/veneer-panel.svg",

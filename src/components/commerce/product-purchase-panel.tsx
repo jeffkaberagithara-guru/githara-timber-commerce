@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AddToCartForm } from "@/components/commerce/add-to-cart-form";
+import { useCart } from "@/components/cart/cart-provider";
 import { Button } from "@/components/ui/button";
 
 const finishes = ["Natural", "Sealed", "Matte clear"] as const;
@@ -15,6 +15,15 @@ export function ProductPurchasePanel({
 }) {
   const [option, setOption] = useState(options[0] ?? "Standard");
   const [finish, setFinish] = useState<(typeof finishes)[number]>("Natural");
+  const [qty, setQty] = useState(1);
+  const [added, setAdded] = useState(false);
+  const { addItem } = useCart();
+
+  function handleAdd() {
+    addItem(slug, qty, { option, finish });
+    setAdded(true);
+    window.setTimeout(() => setAdded(false), 1200);
+  }
 
   return (
     <div className="mt-7 border-t border-border pt-7">
@@ -38,12 +47,18 @@ export function ProductPurchasePanel({
         </label>
       </div>
 
-      <p className="mt-4 text-xs leading-5 text-muted">
-        Selected: <span className="text-forest">{option}</span> · <span className="text-forest">{finish}</span> <span className="text-muted">(illustrative)</span>
-      </p>
+      <div className="mt-4 flex items-end gap-4">
+        <label className="block">
+          <span className="mb-2 block font-mono text-[10px] tracking-[0.12em] text-muted uppercase">Quantity</span>
+          <input type="number" min={1} max={99} value={qty} onChange={(e) => setQty(Math.max(1, Math.min(99, Number(e.target.value) || 1)))} className="w-24 border border-border bg-white px-4 py-3 text-sm text-forest outline-none focus:border-forest/35" />
+        </label>
+        <p className="pb-3 text-xs leading-5 text-muted">
+          Selected: <span className="text-forest">{option}</span> · <span className="text-forest">{finish}</span> <span className="text-muted">(illustrative)</span>
+        </p>
+      </div>
 
       <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-        <AddToCartForm slug={slug} label="Add to demo bag" />
+        <Button type="button" onClick={handleAdd} className="sm:flex-1">{added ? "Added to demo bag" : "Add to demo bag"}</Button>
         <Button href="/cart" variant="secondary" size="md" className="sm:flex-1">View demo bag</Button>
       </div>
     </div>

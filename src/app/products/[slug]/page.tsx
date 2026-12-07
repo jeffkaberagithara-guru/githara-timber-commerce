@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, Ruler, ShieldCheck, Truck } from "lucide-react";
@@ -8,6 +7,7 @@ import { StorefrontShell } from "@/components/layout/storefront-shell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ProductPurchasePanel } from "@/components/commerce/product-purchase-panel";
+import { ProductGallery } from "@/components/commerce/product-gallery";
 import {
   availabilityLabels,
   availabilityTones,
@@ -79,21 +79,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
       <section className="container-editorial grid gap-10 pb-16 lg:grid-cols-12 lg:items-start lg:gap-12 lg:pb-24">
         <div className="space-y-4 lg:col-span-7">
-          <div className="relative aspect-[4/5] overflow-hidden bg-[#e8e2d7] sm:aspect-[4/3]">
-            <Image
-              src={product.image}
-              alt={`${product.name} demo product image`}
-              fill
-              priority
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 58vw"
-            />
-            <div className="absolute left-4 top-4 sm:left-6 sm:top-6">
-              <div className="border border-white/20 bg-forest/78 px-3 py-2 backdrop-blur-sm">
-                <p className="font-mono text-[9px] tracking-[0.14em] text-oak uppercase">Demo image</p>
-              </div>
-            </div>
-          </div>
+          <ProductGallery name={product.name} image={product.image} />
           <div className="grid gap-px border border-border bg-border sm:grid-cols-3">
             <div className="bg-ivory p-4">
               <Ruler className="h-4 w-4 text-walnut" aria-hidden />
