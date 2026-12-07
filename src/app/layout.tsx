@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, IBM_Plex_Mono, Manrope } from "next/font/google";
+import { CartProvider } from "@/components/cart/cart-provider";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s | Githara Timber Co.",
   },
   description:
-    "Githara Timber Co. is a premium timber and wood-materials commerce platform for retail, trade and physical yard operations in Nairobi, Kenya.",
+    "A curated public showcase of timber and wood materials by Githara Timber Co. Portfolio demo — no real orders, payments, or personal-data collection.",
   applicationName: "Githara Timber Co.",
   keywords: [
     "timber",
@@ -37,12 +38,12 @@ export const metadata: Metadata = {
     "Kenya",
     "hardwood",
     "plywood",
-    "construction timber",
-    "trade timber",
+    "architectural materials",
+    "design showcase",
   ],
   openGraph: {
     title: "Githara Timber Co.",
-    description: "Materials for things that last.",
+    description: "Materials for things that last. A curated public product showcase.",
     type: "website",
     locale: "en_KE",
     siteName: "Githara Timber Co.",
@@ -66,7 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to main content
         </a>
-        {children}
+        <CartProvider>{children}</CartProvider>
       </body>
     </html>
   );
