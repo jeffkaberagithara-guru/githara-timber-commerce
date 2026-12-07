@@ -22,11 +22,13 @@
   --surface-subtle: var(--color-subtle-surface);
   --ring: var(--color-natural-oak);
 
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 26px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
   --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
@@ -69,6 +71,7 @@ html {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -77,6 +80,7 @@ body {
   color: var(--foreground);
   font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
 }
 
 ::selection {
@@ -85,8 +89,8 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--color-natural-oak) 65%, white);
-  outline-offset: 2px;
+  outline: 2px solid color-mix(in srgb, var(--color-natural-oak) 75%, white);
+  outline-offset: 3px;
 }
 
 @utility container-shell {
@@ -95,7 +99,7 @@ body {
 }
 
 @utility container-editorial {
-  width: min(100% - 2rem, 95rem);
+  width: min(100% - 2rem, 96rem);
   margin-inline: auto;
 }
 
@@ -105,4 +109,33 @@ body {
 
 @utility tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+@utility editorial-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+@utility section-rule {
+  border-top: 1px solid var(--color-border);
+}
+
+@utility hairline-b {
+  border-bottom: 1px solid var(--color-border);
+}
+
+@utility image-reveal {
+  overflow: hidden;
+}
+
+.grain-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
