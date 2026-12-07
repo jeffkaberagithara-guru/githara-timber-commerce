@@ -14,7 +14,6 @@ import { AddToCartForm } from "./add-to-cart-form";
 
 export function ProductCard({ product }: { product: Product }) {
   const productHref = `/products/${product.slug}`;
-  const isQuoteBased = product.availability === "quote-required";
 
   return (
     <article className="group flex h-full flex-col">
@@ -83,14 +82,13 @@ export function ProductCard({ product }: { product: Product }) {
           </Button>
           <AddToCartForm
             slug={product.slug}
-            label={isQuoteBased ? "Request quote" : "Add to bag"}
-            variant={isQuoteBased ? "secondary" : "primary"}
+            label="Add to demo bag"
+            variant="primary"
             className="flex-1"
-            pendingLabel={isQuoteBased ? "Adding..." : "Adding..."}
           />
         </div>
         <p className="mt-3 text-[10px] leading-4 tracking-[0.01em] text-muted/80">
-          Demo record. Price and stock illustrative.
+          Showcase record. Illustrative price and availability.
         </p>
       </div>
     </article>
