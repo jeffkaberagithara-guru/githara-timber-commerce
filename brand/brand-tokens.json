@@ -1,0 +1,33 @@
+{
+  "name": "Githara Timber Co. Natural Luxury",
+  "version": "0.1.0",
+  "color": {
+    "forestInk": "#192B25",
+    "warmIvory": "#F3EFE6",
+    "walnut": "#76533E",
+    "naturalOak": "#B9875D",
+    "burnishedCopper": "#A66C50",
+    "softSage": "#A6AA95",
+    "white": "#FFFFFF",
+    "ink": "#202521",
+    "muted": "#6D746D",
+    "border": "#DED8CC",
+    "subtleSurface": "#EAE5DA",
+    "success": "#28684F",
+    "warning": "#986A29",
+    "danger": "#A3473F"
+  },
+  "font": {
+    "display": "Fraunces",
+    "sans": "Manrope",
+    "mono": "IBM Plex Mono"
+  },
+  "space": [4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96],
+  "radius": {
+    "sm": 6,
+    "md": 12,
+    "lg": 18,
+    "xl": 26,
+    "pill": 999
+  }
+}
