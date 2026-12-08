@@ -26,16 +26,16 @@ export function DemoBagDrawer() {
   const subtotal = lines.reduce((sum, l) => ({ ...sum, minor: sum.minor + l.lineTotal.minor }), { minor: 0, currency: "KES" as const });
 
   return (
-    <div aria-hidden={!isOpen} className={`fixed inset-0 z-[80] ${isOpen ? "" : "pointer-events-none"}`}>
+    <div aria-hidden={!isOpen} className={`fixed inset-0 z-[80] ${isOpen ? "" : "pointer-events-none"}`} role="dialog" aria-modal="true">
       <button
         type="button"
         aria-label="Close demo bag"
         onClick={closeCart}
-        className={`absolute inset-0 bg-forest/30 transition-opacity duration-300 ${isOpen ? "opacity-100" : "opacity-0"}`}
+        className={`absolute inset-0 bg-forest/30 transition-opacity duration-300 motion-reduce:transition-none ${isOpen ? "opacity-100" : "opacity-0"}`}
       />
       <aside
         aria-label="Demo bag"
-        className={`absolute right-0 top-0 flex h-full w-full max-w-[480px] flex-col border-l border-border bg-ivory shadow-2xl transition-transform duration-300 ease-out ${isOpen ? "translate-x-0" : "translate-x-full"}`}
+        className={`absolute right-0 top-0 flex h-full w-full max-w-[480px] flex-col border-l border-border bg-ivory shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none ${isOpen ? "translate-x-0" : "translate-x-full"}`}
       >
         <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-5 sm:px-6">
           <div>

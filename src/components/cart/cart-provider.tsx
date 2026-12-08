@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 
 export type CartItem = { slug: string; quantity: number; option?: string; finish?: string };
 
@@ -21,15 +22,29 @@ const MAX_QTY = 99;
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
-  const [isOpen, setIsOpen] = useState(false);
+  const [openPathname, setOpenPathname] = useState<string | null>(null);
+  const pathname = usePathname();
+  const isOpen = openPathname === pathname;
+
+  const closeCart = useCallback(() => setOpenPathname(null), []);
+  const openCart = useCallback(() => setOpenPathname(pathname), [pathname]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpenPathname(null); };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", onKey); };
+  }, [isOpen]);
 
   const value = useMemo<CartContextValue>(
     () => ({
       items,
       totalQuantity: items.reduce((sum, item) => sum + item.quantity, 0),
       isOpen,
-      openCart: () => setIsOpen(true),
-      closeCart: () => setIsOpen(false),
+      openCart,
+      closeCart,
       addItem: (slug, quantity = 1, meta) => {
         const safeQty = Math.max(1, Math.min(MAX_QTY, Math.floor(quantity || 1)));
         setItems((current) => {
@@ -41,7 +56,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
           }
           return [...current, { slug, quantity: safeQty, ...meta }];
         });
-        setIsOpen(true);
+        setOpenPathname(pathname);
       },
       updateQuantity: (slug, quantity) => {
         const safeQty = Math.floor(quantity || 0);
@@ -53,7 +68,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       removeItem: (slug) => setItems((current) => current.filter((item) => item.slug !== slug)),
       clear: () => setItems([]),
     }),
-    [items, isOpen],
+    [items, isOpen, openCart, closeCart, pathname],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

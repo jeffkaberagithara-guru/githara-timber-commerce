@@ -17,7 +17,7 @@ export function ProductPurchasePanel({
   const [finish, setFinish] = useState<(typeof finishes)[number]>("Natural");
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
-  const { addItem } = useCart();
+  const { addItem, openCart } = useCart();
 
   function handleAdd() {
     addItem(slug, qty, { option, finish });
@@ -59,7 +59,7 @@ export function ProductPurchasePanel({
 
       <div className="mt-5 flex flex-col gap-3 sm:flex-row">
         <Button type="button" onClick={handleAdd} className="sm:flex-1">{added ? "Added to demo bag" : "Add to demo bag"}</Button>
-        <Button href="/cart" variant="secondary" size="md" className="sm:flex-1">View demo bag</Button>
+        <Button type="button" variant="secondary" size="md" className="sm:flex-1" onClick={openCart}>View demo bag</Button>
       </div>
     </div>
   );
