@@ -6,7 +6,7 @@ export function StorefrontShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col bg-ivory">
       <SiteHeader />
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="page-enter flex-1">
         {children}
       </main>
       <SiteFooter />
