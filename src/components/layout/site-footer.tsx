@@ -40,7 +40,9 @@ export function SiteFooter() {
       <div className="border-b border-white/10">
         <div className="container-editorial grid gap-10 py-14 lg:grid-cols-12 lg:gap-8 lg:py-16">
           <div className="lg:col-span-4">
-            <Wordmark tone="light" />
+            <Link href="/" aria-label="Githara Timber Co. home" className="inline-flex">
+              <Wordmark tone="light" />
+            </Link>
             <p className="mt-6 max-w-sm text-[15px] leading-7 text-ivory/72">
               A curated public showcase of timber and wood materials. Built to demonstrate
               premium product design, material storytelling, and frontend craft.
