@@ -11,65 +11,79 @@ import {
 } from "@/domain/catalog";
 import { formatMoney } from "@/domain/money";
 import { AddToCartForm } from "./add-to-cart-form";
+import { SavedButton } from "./saved-button";
 
 export function ProductCard({ product }: { product: Product }) {
   const productHref = `/products/${product.slug}`;
 
   return (
     <article className="group flex h-full flex-col">
-      <Link
-        href={productHref}
-        className="relative block aspect-[4/5] overflow-hidden bg-[#e8e2d7]"
-      >
-        <Image
-          src={product.image}
-          alt={`${product.name} sample image`}
-          fill
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw"
-        />
-        <div className="absolute inset-0 bg-forest/0 transition-colors duration-300 group-hover:bg-forest/[0.04]" />
-        <div className="absolute left-3 top-3">
-          <Badge tone={availabilityTones[product.availability]} className="bg-white/92 backdrop-blur-sm">
+      <div className="relative">
+        <Link
+          href={productHref}
+          className="relative block aspect-[4/5] overflow-hidden bg-[#e8e2d7]"
+        >
+          <Image
+            src={product.image}
+            alt={`${product.name} — illustrative material placeholder`}
+            fill
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw"
+          />
+          <div className="bg-forest/0 group-hover:bg-forest/[0.04] absolute inset-0 transition-colors duration-300" />
+          <div className="bg-ivory/90 text-forest absolute bottom-3 left-3 flex h-9 w-9 items-center justify-center rounded-full opacity-0 shadow-sm transition-all duration-300 group-hover:opacity-100">
+            <ArrowUpRight className="h-4 w-4" aria-hidden />
+          </div>
+        </Link>
+        <div className="absolute top-3 left-3 flex items-center gap-2">
+          <Badge
+            tone={availabilityTones[product.availability]}
+            className="bg-white/92 backdrop-blur-sm"
+          >
             {availabilityLabels[product.availability]}
           </Badge>
         </div>
-        <div className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-ivory/90 text-forest opacity-0 shadow-sm transition-all duration-300 group-hover:opacity-100">
-          <ArrowUpRight className="h-4 w-4" />
+        <div className="absolute top-3 right-3">
+          <SavedButton slug={product.slug} name={product.name} />
         </div>
-      </Link>
+      </div>
 
       <div className="flex flex-1 flex-col pt-4">
         <div className="flex items-baseline justify-between gap-3">
-          <p className="font-mono text-[10px] tracking-[0.12em] text-muted uppercase">
+          <p className="text-muted font-mono text-[10px] tracking-[0.12em] uppercase">
             {product.categoryName}
           </p>
-          <p className="font-mono text-[10px] tabular-nums tracking-[0.04em] text-muted">
+          <p className="text-muted font-mono text-[10px] tracking-[0.04em] tabular-nums">
             {product.sku}
           </p>
         </div>
 
-        <h3 className="mt-2 text-[17px] font-semibold leading-snug tracking-[-0.01em] text-forest">
-          <Link href={productHref} className="decoration-copper/40 underline-offset-4 hover:underline">
+        <h3 className="text-forest mt-2 text-[17px] leading-snug font-semibold tracking-[-0.01em]">
+          <Link
+            href={productHref}
+            className="decoration-copper/40 underline-offset-4 hover:underline"
+          >
             {product.name}
           </Link>
         </h3>
 
-        <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted">{product.summary}</p>
+        <p className="text-muted mt-2 line-clamp-2 text-sm leading-6">{product.summary}</p>
 
-        <div className="mt-4 border-t border-border/70 pt-4">
+        <div className="border-border/70 mt-4 border-t pt-4">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-[10px] tracking-[0.1em] text-muted uppercase">Dimensions</p>
-              <p className="mt-1 font-mono text-[11px] tabular-nums leading-5 text-ink/85">
+              <p className="text-muted font-mono text-[10px] tracking-[0.1em] uppercase">
+                Dimensions
+              </p>
+              <p className="text-ink/85 mt-1 font-mono text-[11px] leading-5 tabular-nums">
                 {product.dimensions}
               </p>
             </div>
             <div className="text-right">
-              <p className="text-base font-semibold tabular-nums text-forest">
+              <p className="text-forest text-base font-semibold tabular-nums">
                 {formatMoney(product.price)}
               </p>
-              <p className="mt-0.5 text-[11px] text-muted">
+              <p className="text-muted mt-0.5 text-[11px]">
                 {pricingUnitLabels[product.pricingUnit]}
               </p>
             </div>
@@ -87,7 +101,7 @@ export function ProductCard({ product }: { product: Product }) {
             className="flex-1"
           />
         </div>
-        <p className="mt-3 text-[10px] leading-4 tracking-[0.01em] text-muted/80">
+        <p className="text-muted mt-3 text-[10px] leading-4 tracking-[0.01em]">
           Showcase record. Illustrative price and availability.
         </p>
       </div>
