@@ -14,6 +14,7 @@ Do not reuse Githara Works assets found elsewhere in the home directory; they be
 - `githara-wordmark-light.svg` — interim light wordmark placeholder
 - `githara-symbol.svg` — interim dark symbol placeholder
 - `githara-symbol-light.svg` — interim light symbol placeholder
-- `favicon.svg` — interim favicon placeholder
+
+The site favicon is served from `src/app/icon.svg` and `src/app/favicon.ico`.
 
 Originals/placeholders are mirrored in `brand/assets/`.
