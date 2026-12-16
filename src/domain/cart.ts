@@ -9,6 +9,20 @@ export type CartLineInput = {
   quantity: number;
 };
 
+export type CartLineIdentity = {
+  slug: string;
+  dimensionLabel?: string;
+  finish?: string;
+};
+
+export function createCartLineId(identity: CartLineIdentity): string {
+  return JSON.stringify([
+    identity.slug.trim(),
+    identity.dimensionLabel?.trim() ?? "",
+    identity.finish?.trim() ?? "",
+  ]);
+}
+
 export type CartLine = {
   product: Product;
   quantity: number;
