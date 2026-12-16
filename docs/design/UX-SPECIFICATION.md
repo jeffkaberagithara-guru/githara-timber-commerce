@@ -26,9 +26,11 @@ Ops: `/ops`, `/ops/pos`, `/ops/orders`, `/ops/products`, `/ops/inventory`, `/ops
 
 Do not create empty routes simply to match the list.
 
-### Implemented in the current development slice
+### Implemented in the public showcase
 
-`/`, `/shop`, `/categories/[slug]`, `/products/[slug]`, `/cart`, `/checkout`, `/checkout/confirmation`, and the internal noindex `/design-system` reference. Search/filter, variants and the remaining public/account/trade/ops routes are still planned.
+`/`, `/shop` (search, filter, sort, URL-synced collection state), `/categories/[slug]`, `/products/[slug]` (slug or SKU), `/materials`, `/journal`, `/journal/[slug]`, `/about`, `/saved`, `/cart` (local demo bag), `/search`, `/projects`, `/services`, `/trade`, `/contact`, `/help`, `/delivery`, `/returns`, `/privacy`, `/terms`, `/not-found`, and the internal noindex `/design-system` reference.
+
+The showcase is intentionally static-first: there is no checkout, account, trade workflow or operations surface. Interactive selection uses a local demo bag and saved shortlist (React state + `localStorage`) with no order submission or personal-data collection.
 
 ## Screen acceptance
 

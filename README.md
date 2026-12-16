@@ -6,7 +6,7 @@ A curated public showcase for a premium timber and wood-materials brand concept,
 
 > **Public portfolio showcase.** This repository is a design/frontend demonstration. No accounts, no personal-data collection, no checkout, no payments, and no real transactions.
 
-**Concept & engineering:** Jeff Kabera Githara — Web Developer · Software Engineer  
+**Designed and engineered by Jeff Kabera Githara — Web Developer · Software Engineer**  
 Portfolio: https://jeffkaberagitharaportfolio.vercel.app/  
 GitHub: https://github.com/jeffkaberagithara-guru
 
@@ -17,11 +17,12 @@ Githara / The Material Atelier is a polished, art-directed public showcase that 
 ## What works
 
 - Editorial homepage and brand-led visual system (tokens, typography, layout primitives).
-- Public routes: `/`, `/shop`, `/categories/[slug]`, `/products/[slug]`, `/materials`, `/projects`, `/journal`, `/about`, `/trade` (concept), `/services` (concept), `/cart` (demo bag), `/search`.
-- Curated local demo catalogue with typed product data (no backend).
-- Local client-side browsing: category navigation, search, filters, sorting, and product detail pages.
-- Temporary in-browser demo bag (React state only). It resets on refresh and does not submit orders or personal information.
-- Noindex internal design reference at `/design-system`.
+- Public routes: `/`, `/shop`, `/categories/[slug]`, `/products/[slug]`, `/materials`, `/journal`, `/journal/[slug]`, `/about`, `/saved`, `/cart` (demo bag), `/search`, `/design-system` (noindex), plus concept/info pages (`/projects`, `/services`, `/trade`, `/contact`, `/help`, `/delivery`, `/returns`, `/privacy`, `/terms`).
+- Curated local demo catalogue with typed product data, six collections and eight materials (no backend).
+- Local client-side browsing: collection navigation, search dialog, filters, sorting, shareable `/shop?category=…` URLs, and product detail pages with gallery, specification table, dimension/finish configurator and unit-aware estimate.
+- Temporary in-browser demo bag and saved shortlist (React state + `localStorage`): no order is submitted, no payment is taken, and no personal information is collected.
+- Accessible interactive surfaces: skip link, keyboard-closable search and bag overlays, focus states, labelled controls, reduced-motion support.
+- Internal design reference at `/design-system` (noindex).
 
 ## Intentionally not included (by design)
 
@@ -54,17 +55,20 @@ npm run build
 
 ## Demo data & safety
 
-- All product records, prices, and availability states are **fictional/illustrative** demo data.
+- All product records, prices, dimensions, technical values and availability states are **fictional/illustrative** demo data, labelled as such in the interface.
+- Demo imagery under `public/images/demo/` is original illustrative SVG artwork, not real product photography.
 - No real customer, supplier, stock, or financial data is included.
 - No secrets are committed. `.env.example` contains placeholders only.
 
 ## Documentation
 
-- Design/implementation plan: `docs/engineering/DESIGN-IMPLEMENTATION-PLAN.md`
+- Implementation plan and status: `docs/engineering/IMPLEMENTATION-PLAN.md`
 - Progress log: `docs/engineering/PROGRESS.md`
 - Public showcase strategy: `docs/engineering/PUBLIC-REPOSITORY-STRATEGY.md`
+- UX specification: `docs/design/UX-SPECIFICATION.md`
 - Asset credits: `docs/design/ASSET-CREDITS.md`
-- Screenshots: `docs/screenshots/`
+- QA audit report and evidence: `docs/qa/`
+- Audit screenshots: `docs/qa/screenshots/`
 
 ## Licence
 

@@ -1,12 +1,85 @@
 # Progress Log - Githara Timber Co.
 
+## 2026-12-14 - Comprehensive QA audit and hardening
+
+### Direction
+
+- Completed a full public-showcase audit covering routes, interactions, responsive behavior, accessibility, metadata and build health.
+- Kept the strict no-commerce scope: no accounts, checkout, payments, customer-data submission, analytics or deployment.
+
+### Completed
+
+- Cart lines now use deterministic variant IDs (slug + dimension + finish); different variants stay separate and identical variants merge quantity. Legacy local demo-bag data is sanitised/migrated.
+- Shop filters now derive from the URL, preserve unknown/UTM parameters, use push for category/sort changes and replace for typing, and respond correctly to Back/Forward.
+- Fixed responsive header overflow at 320–390 px and 768 px; desktop nav now activates at `xl`, Saved has a mobile destination, active links expose `aria-current`, and tap targets were enlarged.
+- Added shared dialog focus management (initial focus, Tab trap, Escape close, focus restore) for search and demo bag; dialogs are labelled and closed overlays are inert.
+- Restored visible focus outlines globally and on inputs/buttons; footer uses a dark-surface override.
+- Added footer routes for Projects, Services, Trade and Contact; external attribution links now forward `target`/`rel` correctly.
+- Added missing section H2s, canonical metadata, env-derived `metadataBase`, `sitemap.ts`, and `robots.ts`.
+- Removed dead checkout code/tests and unused starter assets; cleared the purchase-status timeout on unmount.
+- Demo bag lines now show the selected dimension/finish instead of repeating base dimensions.
+- Cleared a poisoned `.next` cache that caused a false hydration mismatch, added `data-scroll-behavior`, gated hidden dialog image content, marked visible LCP/gallery images eager, and added six dedicated category hero assets (19 generated demo assets total).
+
+### Tests/checks run (actual)
+
+- `npm run typecheck` => pass
+- `npm run lint` => pass
+- `npm test` => 21/21 pass
+- `npm run build` => pass (50 generated static outputs)
+- CDP route audit => 260 page/viewport combinations, 0 failures
+- CDP interaction audit => 0 exceptions, 0 console errors
+- Clean dev/production console audit => 28 routes, 0 hydration/image/LCP warnings
+- `npm install --package-lock-only --ignore-scripts` => 378 packages, 0 vulnerabilities
+
+### Notes / limits
+
+- 34 screenshots captured in `docs/qa/screenshots/` at 390/1440 px; manual image-by-image review remains pending.
+- Lighthouse/Core Web Vitals, cross-browser, physical-device and real screen-reader testing remain unverified.
+- QA evidence: `docs/qa/COMPREHENSIVE-AUDIT-PLAN.md`, `ROUTE-INVENTORY.md`, `ISSUE-LOG.md`, `TEST-RESULTS.md`, `RESPONSIVE-REVIEW.md`, `ACCESSIBILITY-REVIEW.md`, `PERFORMANCE-REVIEW.md`, `FINAL-AUDIT-REPORT.md`.
+
+## 2026-12-13 - Editorial rebuild and interactive showcase layer
+
+### Direction
+
+- Rebuilt the public showcase to a cohesive, editorial material-atelier standard while keeping the strict no-commerce scope (no accounts, checkout, payments, forms, personal data, or analytics).
+- Reference note: `GITHARA-DESIGN-SOURCE.md` does not exist in this repo; the previous flat codebase is archived at `docs/portfolio/GITHARA-FULL-CODEBASE.md` and was used only as a design/source reference.
+
+### Completed
+
+- Re-authored the catalogue domain: six collections (`timber`, `hardwood`, `boards-panels`, `doors-frames`, `flooring`, `woodcraft`) and eight illustrative materials with SKU, species, grade, moisture, density, applications, dimension options, finishes and demo-labelled availability (`src/domain/catalog.ts`).
+- Added unit-aware estimate helpers (`estimateLineTotal`, `estimateFromOption`) so linear-metre, square-metre, sheet and item pricing each use the correct basis.
+- Added journal content (`src/domain/journal.ts`, four guides) with index and `/journal/[slug]` reading pages, pull quotes, contents list and related guides.
+- Generated 13 original illustrative SVG assets in `public/images/demo/` (repeatable via `scripts/generate-demo-assets.mjs`).
+- Rebuilt the homepage as an editorial sequence: asymmetric hero, collection mosaic with varied ratios, curated specimens, material story, shop-by-project, principles, journal preview and brand statement.
+- Rebuilt `/shop` with collection chips, search, collection select, sort, active-filter chips, shareable URL state and a mobile filter toggle.
+- Rebuilt product detail pages with breadcrumb, gallery views, demo labels, specification table, dimension/finish configurator, quantity stepper, volume calculator and related materials. Product routes resolve by slug or SKU.
+- Rebuilt header (sticky, announcement strip, search overlay, saved count, demo-bag drawer, mobile menu) and footer (accurate collections, saved route, attribution links).
+- Added a locally persisted demo bag and saved shortlist with sanitisation (`githara.demoBag.v1`, `githara.saved.v1`), Escape/body-lock handling and per-line dimension/finish/estimate metadata.
+- Added `/saved` and polished `/cart`, `/about`, `/categories/[slug]`, `/materials` and `/not-found`; removed stale department naming.
+- Updated the test suite to the new catalogue and added unit-basis estimate coverage.
+
+### Tests/checks run (actual)
+
+- `npm run typecheck` => pass
+- `npm run lint` => pass
+- `npm run test` => 28/28 pass
+- `npm run build` => pass (static/SSG; 48 generated pages; no server actions)
+
+### Notes / limits
+
+- Catalogue data, prices, dimensions, technical values and availability are fictional/illustrative and labelled in the interface.
+- No browser screenshot automation was available in this CLI pass; visual QA at 360/375/390/430/768/1024/1280/1440/1920 px remains a manual step. Screenshots belong in `docs/screenshots/`.
+- Internal `/design-system` remains noindex and out of the public story.
+
 ## 2026-12-08 - Public showcase scope override
 
 ### Direction
+
 - Pivoted the repository to a **premium public portfolio showcase** (design-first, no live commerce).
 - Strictly removed/avoided: accounts, checkout, payments, order submission, personal-data collection forms, backend/auth/DB/user-submission APIs, and analytics.
 
 ### Completed
+
 - Replaced server cookie cart/checkout with a local in-memory demo bag (`CartProvider`, resets on refresh) and demo-bag drawer.
 - Removed transactional/data-collection routes and server actions (`/checkout`, `/account`, `/trade/apply`, `/trade/quotes`, cart/demo-order server code).
 - Added showcase-safe pages: `/materials`, `/journal`, and reworked `/trade`, `/services`, `/contact`, `/search`, policy pages to no-collection messaging.
@@ -15,12 +88,14 @@
 - Updated README for the public showcase scope; cleaned stale references.
 
 ### Tests/checks run (actual)
+
 - `npm run typecheck` => pass
 - `npm run lint` => pass
 - `npm run test` => 27/27 pass
 - `npm run build` => pass (static/SSG routes; no server actions)
 
 ### Notes / limits
+
 - Catalogue data, prices, and availability are fictional/illustrative.
 - No browser screenshot automation captured in this CLI pass; screenshots must be taken from a real browser run.
 - Internal `/design-system` remains noindex.
@@ -28,6 +103,7 @@
 ## 2026-12-02 - Phase 0/1 foundation slice
 
 ### Completed
+
 - Scaffolded Next.js App Router + TypeScript + Tailwind; brand tokens, layout shell, UI primitives, editorial home.
 - Replaced interim branding with official Githara assets (see later entries in git history).
 
