@@ -3,34 +3,45 @@ import { test } from "node:test";
 import {
   MAX_CART_LINES,
   MAX_LINE_QUANTITY,
+  createCartLineId,
   parseCartCookie,
   parseQuantity,
   resolveCart,
   serializeCartCookie,
 } from "../src/domain/cart.ts";
 
+test("createCartLineId distinguishes dimension and finish variants", () => {
+  const oak = { slug: "premium-oak-timber", dimensionLabel: "50 � 150 mm", finish: "Sanded" };
+  const sameOak = { ...oak };
+  const otherFinish = { ...oak, finish: "Oiled" };
+
+  assert.equal(createCartLineId(oak), createCartLineId(sameOak));
+  assert.notEqual(createCartLineId(oak), createCartLineId(otherFinish));
+  assert.notEqual(createCartLineId(oak), createCartLineId({ slug: "premium-oak-timber" }));
+});
+
 test("resolveCart merges duplicate lines and computes totals", () => {
   const { cart, errors } = resolveCart([
-    { slug: "marine-plywood-18mm", quantity: 2 },
-    { slug: "marine-plywood-18mm", quantity: 3 },
-    { slug: "planed-cypress-2x4", quantity: 1 },
+    { slug: "premium-oak-timber", quantity: 2 },
+    { slug: "premium-oak-timber", quantity: 3 },
+    { slug: "kiln-dried-mvule-plank", quantity: 1 },
   ]);
 
   assert.deepEqual(errors, []);
   assert.equal(cart.lines.length, 2);
-  const plywood = cart.lines.find((line) => line.product.slug === "marine-plywood-18mm");
-  assert.equal(plywood?.quantity, 5);
-  assert.equal(plywood?.lineTotal.minor, 685_000 * 5);
+  const oak = cart.lines.find((line) => line.product.slug === "premium-oak-timber");
+  assert.equal(oak?.quantity, 5);
+  assert.equal(oak?.lineTotal.minor, 640_000 * 5);
   assert.equal(cart.itemCount, 6);
-  assert.equal(cart.subtotal.minor, 685_000 * 5 + 42_000);
+  assert.equal(cart.subtotal.minor, 640_000 * 5 + 485_000);
   assert.equal(cart.requiresQuote, false);
 });
 
 test("resolveCart reports unknown products and invalid quantities", () => {
   const { cart, errors } = resolveCart([
     { slug: "missing-product", quantity: 1 },
-    { slug: "marine-plywood-18mm", quantity: 0 },
-    { slug: "marine-plywood-18mm", quantity: 1 },
+    { slug: "premium-oak-timber", quantity: 0 },
+    { slug: "premium-oak-timber", quantity: 1 },
   ]);
 
   assert.equal(cart.lines.length, 1);
@@ -42,7 +53,7 @@ test("resolveCart reports unknown products and invalid quantities", () => {
 
 test("resolveCart caps quantities and flags quote-required products", () => {
   const { cart, errors } = resolveCart([
-    { slug: "oak-veneer-mdf-18mm", quantity: MAX_LINE_QUANTITY + 10 },
+    { slug: "walnut-flush-door", quantity: MAX_LINE_QUANTITY + 10 },
   ]);
 
   assert.equal(cart.lines[0]?.quantity, MAX_LINE_QUANTITY);
@@ -79,24 +90,24 @@ test("parseCartCookie tolerates malformed or hostile values", () => {
 
   const parsed = parseCartCookie(
     JSON.stringify([
-      { slug: "marine-plywood-18mm", quantity: 2, extra: "ignored" },
+      { slug: "premium-oak-timber", quantity: 2, extra: "ignored" },
       { slug: "", quantity: 1 },
-      { slug: "planed-cypress-2x4", quantity: -1 },
-      { slug: "planed-cypress-2x4", quantity: 1 },
+      { slug: "treated-cypress-framing", quantity: -1 },
+      { slug: "treated-cypress-framing", quantity: 1 },
       null,
       "string",
     ]),
   );
   assert.deepEqual(parsed, [
-    { slug: "marine-plywood-18mm", quantity: 2 },
-    { slug: "planed-cypress-2x4", quantity: 1 },
+    { slug: "premium-oak-timber", quantity: 2 },
+    { slug: "treated-cypress-framing", quantity: 1 },
   ]);
 });
 
 test("parseCartCookie caps stored line count", () => {
   const raw = JSON.stringify(
     Array.from({ length: MAX_CART_LINES + 5 }, () => ({
-      slug: "marine-plywood-18mm",
+      slug: "premium-oak-timber",
       quantity: 1,
     })),
   );
@@ -105,14 +116,14 @@ test("parseCartCookie caps stored line count", () => {
 
 test("serializeCartCookie sanitizes values and round-trips", () => {
   const serialized = serializeCartCookie([
-    { slug: " marine-plywood-18mm ", quantity: 0 },
-    { slug: "planed-cypress-2x4", quantity: -5 },
-    { slug: "oak-veneer-mdf-18mm", quantity: MAX_LINE_QUANTITY + 100 },
+    { slug: " premium-oak-timber ", quantity: 0 },
+    { slug: "treated-cypress-framing", quantity: -5 },
+    { slug: "oak-veneer-mdf-panel", quantity: MAX_LINE_QUANTITY + 100 },
     { slug: "", quantity: 4 },
   ]);
   assert.deepEqual(parseCartCookie(serialized), [
-    { slug: "marine-plywood-18mm", quantity: 1 },
-    { slug: "planed-cypress-2x4", quantity: 1 },
-    { slug: "oak-veneer-mdf-18mm", quantity: MAX_LINE_QUANTITY },
+    { slug: "premium-oak-timber", quantity: 1 },
+    { slug: "treated-cypress-framing", quantity: 1 },
+    { slug: "oak-veneer-mdf-panel", quantity: MAX_LINE_QUANTITY },
   ]);
 });
