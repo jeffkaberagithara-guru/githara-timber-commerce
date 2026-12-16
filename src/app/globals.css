@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  --color-forest-ink: #192b25;
-  --color-warm-ivory: #f3efe6;
-  --color-walnut: #76533e;
-  --color-natural-oak: #b9875d;
-  --color-burnished-copper: #a66c50;
-  --color-soft-sage: #a6aa95;
-  --color-white: #ffffff;
-  --color-ink: #202521;
-  --color-muted: #6d746d;
-  --color-border: #ded8cc;
-  --color-subtle-surface: #eae5da;
-  --color-success: #28684f;
-  --color-warning: #986a29;
-  --color-danger: #a3473f;
+  --palette-forest: #192b25;
+  --palette-ivory: #f3efe6;
+  --palette-walnut: #76533e;
+  --palette-oak: #b9875d;
+  --palette-copper: #a66c50;
+  --palette-sage: #a6aa95;
+  --palette-white: #ffffff;
+  --palette-ink: #202521;
+  --palette-muted: #616861;
+  --palette-border: #ded8cc;
+  --palette-subtle-surface: #eae5da;
+  --palette-success: #28684f;
+  --palette-warning: #855a17;
+  --palette-danger: #a3473f;
 
-  --background: var(--color-warm-ivory);
-  --foreground: var(--color-ink);
-  --surface: var(--color-white);
-  --surface-subtle: var(--color-subtle-surface);
-  --ring: var(--color-natural-oak);
+  --background: var(--palette-ivory);
+  --foreground: var(--palette-ink);
+  --surface: var(--palette-white);
+  --surface-subtle: var(--palette-subtle-surface);
+  --ring: var(--palette-oak);
 
   --radius-sm: 4px;
   --radius-md: 10px;
@@ -36,25 +36,25 @@
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-surface-subtle: var(--surface-subtle);
-  --color-forest: var(--color-forest-ink);
-  --color-ivory: var(--color-warm-ivory);
-  --color-walnut: var(--color-walnut);
-  --color-oak: var(--color-natural-oak);
-  --color-copper: var(--color-burnished-copper);
-  --color-sage: var(--color-soft-sage);
-  --color-ink: var(--color-ink);
-  --color-muted: var(--color-muted);
-  --color-border: var(--color-border);
-  --color-success: var(--color-success);
-  --color-warning: var(--color-warning);
-  --color-danger: var(--color-danger);
+  --color-forest: var(--palette-forest);
+  --color-ivory: var(--palette-ivory);
+  --color-walnut: var(--palette-walnut);
+  --color-oak: var(--palette-oak);
+  --color-copper: var(--palette-copper);
+  --color-sage: var(--palette-sage);
+  --color-ink: var(--palette-ink);
+  --color-muted: var(--palette-muted);
+  --color-border: var(--palette-border);
+  --color-success: var(--palette-success);
+  --color-warning: var(--palette-warning);
+  --color-danger: var(--palette-danger);
   --font-sans: var(--font-manrope);
   --font-display: var(--font-fraunces);
   --font-mono: var(--font-ibm-plex-mono);
 }
 
 * {
-  border-color: var(--color-border);
+  border-color: var(--palette-border);
 }
 
 html {
@@ -84,13 +84,17 @@ body {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--color-natural-oak) 28%, white);
-  color: var(--color-forest-ink);
+  background: color-mix(in srgb, var(--palette-oak) 28%, white);
+  color: var(--palette-forest);
 }
 
 :focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--color-natural-oak) 75%, white);
+  outline: 2px solid var(--palette-forest);
   outline-offset: 3px;
+}
+
+footer :focus-visible {
+  outline-color: var(--palette-oak);
 }
 
 @utility container-shell {
@@ -119,25 +123,15 @@ body {
 }
 
 @utility section-rule {
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--palette-border);
 }
 
 @utility hairline-b {
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--palette-border);
 }
 
 @utility image-reveal {
   overflow: hidden;
-}
-
-.grain-overlay::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.035;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Seamless UI */
@@ -145,11 +139,33 @@ body {
   animation: page-enter 420ms var(--ease-out) both;
 }
 @keyframes page-enter {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.reveal-up {
+  animation: reveal-up 620ms var(--ease-out) both;
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .page-enter { animation: none; }
+  .page-enter,
+  .reveal-up {
+    animation: none;
+  }
 }
 .grain-overlay::after {
   content: "";

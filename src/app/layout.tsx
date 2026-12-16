@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, IBM_Plex_Mono, Manrope } from "next/font/google";
 import { CartProvider } from "@/components/cart/cart-provider";
+import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -23,7 +24,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(getSiteUrl()),
   title: {
     default: "Githara Timber Co. | Materials for things that last",
     template: "%s | Githara Timber Co.",
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en-KE"
+      data-scroll-behavior="smooth"
       className={`${manrope.variable} ${fraunces.variable} ${ibmPlexMono.variable} h-full`}
     >
       <body className="bg-ivory text-ink min-h-full antialiased">
