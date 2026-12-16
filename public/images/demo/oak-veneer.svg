@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" role="img" aria-label="Illustrative oak veneer panel">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e1caa7"/>
+      <stop offset="0.55" stop-color="#CBB491"/>
+      <stop offset="1" stop-color="#a9926f"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.42" r="0.75">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.28"/>
+    </radialGradient>
+  </defs>
+  <rect width="1000" height="1250" fill="url(#bg)"/>
+  <path d="M -40 4.7 C 220 -11.1, 420 20.5, 600 4.7 S 900 -4.8, 1040 9.5" fill="none" stroke="#a9926f" stroke-opacity="0.23" stroke-width="1.03"/>
+  <path d="M -40 26.7 C 220 2.9, 420 50.5, 600 26.7 S 900 12.4, 1040 33.9" fill="none" stroke="#7d6444" stroke-opacity="0.16" stroke-width="0.75"/>
+  <path d="M -40 62.7 C 220 45.3, 420 80.2, 600 62.7 S 900 52.2, 1040 68.0" fill="none" stroke="#7d6444" stroke-opacity="0.15" stroke-width="2.06"/>
+  <path d="M -40 79.3 C 220 56.8, 420 101.7, 600 79.3 S 900 65.8, 1040 86.0" fill="none" stroke="#a9926f" stroke-opacity="0.17" stroke-width="2.33"/>
+  <path d="M -40 121.6 C 220 106.3, 420 136.9, 600 121.6 S 900 112.5, 1040 126.2" fill="none" stroke="#7d6444" stroke-opacity="0.18" stroke-width="0.83"/>
+  <path d="M -40 145.1 C 220 131.6, 420 158.6, 600 145.1 S 900 137.0, 1040 149.2" fill="none" stroke="#7d6444" stroke-opacity="0.17" stroke-width="0.81"/>
+  <path d="M -40 172.1 C 220 145.0, 420 199.1, 600 172.1 S 900 155.8, 1040 180.2" fill="none" stroke="#a9926f" stroke-opacity="0.14" stroke-width="0.71"/>
+  <path d="M -40 195.1 C 220 176.3, 420 214.0, 600 195.1 S 900 183.8, 1040 200.8" fill="none" stroke="#7d6444" stroke-opacity="0.23" stroke-width="1.61"/>
+  <path d="M -40 224.8 C 220 216.7, 420 232.9, 600 224.8 S 900 219.9, 1040 227.2" fill="none" stroke="#7d6444" stroke-opacity="0.22" stroke-width="1.69"/>
+  <path d="M -40 234.4 C 220 221.0, 420 247.8, 600 234.4 S 900 226.3, 1040 238.4" fill="none" stroke="#a9926f" stroke-opacity="0.15" stroke-width="1.54"/>
+  <path d="M -40 265.9 C 220 242.7, 420 289.1, 600 265.9 S 900 252.0, 1040 272.8" fill="none" stroke="#7d6444" stroke-opacity="0.13" stroke-width="0.93"/>
+  <path d="M -40 296.3 C 220 286.0, 420 306.6, 600 296.3 S 900 290.1, 1040 299.4" fill="none" stroke="#7d6444" stroke-opacity="0.23" stroke-width="1.01"/>
+  <path d="M -40 317.0 C 220 303.7, 420 330.3, 600 317.0 S 900 309.0, 1040 321.0" fill="none" stroke="#a9926f" stroke-opacity="0.12" stroke-width="2.39"/>
+  <path d="M -40 343.6 C 220 317.6, 420 369.6, 600 343.6 S 900 328.0, 1040 351.4" fill="none" stroke="#7d6444" stroke-opacity="0.14" stroke-width="1.06"/>
+  <path d="M -40 366.1 C 220 351.4, 420 380.9, 600 366.1 S 900 357.3, 1040 370.5" fill="none" stroke="#7d6444" stroke-opacity="0.20" stroke-width="2.26"/>
+  <path d="M -40 399.8 C 220 385.6, 420 414.0, 600 399.8 S 900 391.3, 1040 404.1" fill="none" stroke="#a9926f" stroke-opacity="0.14" stroke-width="2.60"/>
+  <path d="M -40 420.6 C 220 404.3, 420 436.9, 600 420.6 S 900 410.8, 1040 425.5" fill="none" stroke="#7d6444" stroke-opacity="0.28" stroke-width="1.07"/>
+  <path d="M -40 443.6 C 220 433.9, 420 453.2, 600 443.6 S 900 437.7, 1040 446.5" fill="none" stroke="#7d6444" stroke-opacity="0.28" stroke-width="1.55"/>
+  <path d="M -40 485.4 C 220 458.1, 420 512.7, 600 485.4 S 900 469.0, 1040 493.6" fill="none" stroke="#a9926f" stroke-opacity="0.16" stroke-width="2.57"/>
+  <path d="M -40 497.0 C 220 476.0, 420 518.0, 600 497.0 S 900 484.4, 1040 503.3" fill="none" stroke="#7d6444" stroke-opacity="0.19" stroke-width="1.57"/>
+  <path d="M -40 537.6 C 220 512.2, 420 563.1, 600 537.6 S 900 522.4, 1040 545.3" fill="none" stroke="#7d6444" stroke-opacity="0.25" stroke-width="1.94"/>
+  <path d="M -40 549.5 C 220 526.5, 420 572.5, 600 549.5 S 900 535.7, 1040 556.4" fill="none" stroke="#a9926f" stroke-opacity="0.14" stroke-width="2.80"/>
+  <path d="M -40 587.7 C 220 560.2, 420 615.2, 600 587.7 S 900 571.2, 1040 595.9" fill="none" stroke="#7d6444" stroke-opacity="0.24" stroke-width="2.57"/>
+  <path d="M -40 603.6 C 220 575.1, 420 632.1, 600 603.6 S 900 586.5, 1040 612.2" fill="none" stroke="#7d6444" stroke-opacity="0.27" stroke-width="1.77"/>
+  <path d="M -40 629.0 C 220 610.7, 420 647.2, 600 629.0 S 900 618.0, 1040 634.4" fill="none" stroke="#a9926f" stroke-opacity="0.17" stroke-width="2.26"/>
+  <path d="M -40 663.6 C 220 646.4, 420 680.9, 600 663.6 S 900 653.3, 1040 668.8" fill="none" stroke="#7d6444" stroke-opacity="0.14" stroke-width="2.34"/>
+  <path d="M -40 692.7 C 220 669.2, 420 716.1, 600 692.7 S 900 678.6, 1040 699.7" fill="none" stroke="#7d6444" stroke-opacity="0.22" stroke-width="1.56"/>
+  <path d="M -40 720.9 C 220 710.5, 420 731.3, 600 720.9 S 900 714.7, 1040 724.0" fill="none" stroke="#a9926f" stroke-opacity="0.14" stroke-width="2.68"/>
+  <path d="M -40 736.6 C 220 716.6, 420 756.5, 600 736.6 S 900 724.6, 1040 742.5" fill="none" stroke="#7d6444" stroke-opacity="0.25" stroke-width="1.23"/>
+  <path d="M -40 771.8 C 220 747.3, 420 796.4, 600 771.8 S 900 757.1, 1040 779.2" fill="none" stroke="#7d6444" stroke-opacity="0.24" stroke-width="2.14"/>
+  <path d="M -40 782.8 C 220 771.7, 420 793.9, 600 782.8 S 900 776.1, 1040 786.2" fill="none" stroke="#a9926f" stroke-opacity="0.21" stroke-width="2.00"/>
+  <path d="M -40 814.1 C 220 797.6, 420 830.6, 600 814.1 S 900 804.2, 1040 819.0" fill="none" stroke="#7d6444" stroke-opacity="0.14" stroke-width="1.68"/>
+  <path d="M -40 836.3 C 220 808.6, 420 864.1, 600 836.3 S 900 819.7, 1040 844.6" fill="none" stroke="#7d6444" stroke-opacity="0.22" stroke-width="2.35"/>
+  <path d="M -40 876.1 C 220 859.7, 420 892.6, 600 876.1 S 900 866.3, 1040 881.1" fill="none" stroke="#a9926f" stroke-opacity="0.21" stroke-width="2.20"/>
+  <path d="M -40 889.6 C 220 881.1, 420 898.2, 600 889.6 S 900 884.5, 1040 892.2" fill="none" stroke="#7d6444" stroke-opacity="0.28" stroke-width="0.78"/>
+  <path d="M -40 916.8 C 220 907.7, 420 925.9, 600 916.8 S 900 911.3, 1040 919.5" fill="none" stroke="#7d6444" stroke-opacity="0.22" stroke-width="0.86"/>
+  <path d="M -40 942.5 C 220 919.2, 420 965.9, 600 942.5 S 900 928.6, 1040 949.5" fill="none" stroke="#a9926f" stroke-opacity="0.17" stroke-width="2.58"/>
+  <path d="M -40 973.6 C 220 947.5, 420 999.7, 600 973.6 S 900 958.0, 1040 981.5" fill="none" stroke="#7d6444" stroke-opacity="0.13" stroke-width="2.87"/>
+  <path d="M -40 1000.4 C 220 975.9, 420 1024.8, 600 1000.4 S 900 985.7, 1040 1007.7" fill="none" stroke="#7d6444" stroke-opacity="0.17" stroke-width="2.62"/>
+  <path d="M -40 1020.0 C 220 990.5, 420 1049.6, 600 1020.0 S 900 1002.3, 1040 1028.9" fill="none" stroke="#a9926f" stroke-opacity="0.22" stroke-width="2.70"/>
+  <path d="M -40 1050.7 C 220 1021.8, 420 1079.6, 600 1050.7 S 900 1033.4, 1040 1059.4" fill="none" stroke="#7d6444" stroke-opacity="0.13" stroke-width="1.22"/>
+  <path d="M -40 1070.8 C 220 1041.8, 420 1099.8, 600 1070.8 S 900 1053.4, 1040 1079.5" fill="none" stroke="#7d6444" stroke-opacity="0.27" stroke-width="2.77"/>
+  <path d="M -40 1108.9 C 220 1082.4, 420 1135.3, 600 1108.9 S 900 1093.0, 1040 1116.8" fill="none" stroke="#a9926f" stroke-opacity="0.12" stroke-width="2.58"/>
+  <path d="M -40 1122.5 C 220 1110.2, 420 1134.8, 600 1122.5 S 900 1115.1, 1040 1126.2" fill="none" stroke="#7d6444" stroke-opacity="0.21" stroke-width="1.46"/>
+  <path d="M -40 1152.0 C 220 1141.9, 420 1162.1, 600 1152.0 S 900 1145.9, 1040 1155.0" fill="none" stroke="#7d6444" stroke-opacity="0.27" stroke-width="2.31"/>
+  <path d="M -40 1180.2 C 220 1159.3, 420 1201.1, 600 1180.2 S 900 1167.7, 1040 1186.5" fill="none" stroke="#a9926f" stroke-opacity="0.22" stroke-width="1.14"/>
+  <path d="M -40 1211.8 C 220 1192.4, 420 1231.2, 600 1211.8 S 900 1200.2, 1040 1217.6" fill="none" stroke="#7d6444" stroke-opacity="0.17" stroke-width="1.58"/>
+  <path d="M -40 1227.4 C 220 1209.8, 420 1244.9, 600 1227.4 S 900 1216.8, 1040 1232.6" fill="none" stroke="#7d6444" stroke-opacity="0.22" stroke-width="0.86"/>
+  
+  <rect width="1000" height="1250" fill="url(#vig)"/>
+  <text x="24" y="1224" font-family="ui-monospace, monospace" font-size="13" letter-spacing="3" fill="#ffffff" fill-opacity="0.6">GITHARA — DEMO MATERIAL</text>
+</svg>
