@@ -18,7 +18,7 @@ export function Wordmark({
         width={210}
         height={36}
         priority
-        className="h-auto w-[180px] sm:w-[210px]"
+        className="h-auto w-[100px] min-[360px]:w-[120px] min-[400px]:w-[144px] sm:w-[168px] lg:w-[190px] xl:w-[210px]"
       />
     </span>
   );

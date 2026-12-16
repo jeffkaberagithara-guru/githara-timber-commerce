@@ -4,7 +4,7 @@ import { SiteHeader } from "./site-header";
 
 export function StorefrontShell({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col bg-ivory">
+    <div className="bg-ivory flex min-h-screen flex-col">
       <SiteHeader />
       <main id="main-content" className="page-enter flex-1">
         {children}
