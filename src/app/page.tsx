@@ -1,223 +1,376 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Ruler, ShieldCheck, Truck } from "lucide-react";
+import type { Metadata } from "next";
+import { ArrowRight, ArrowUpRight, Ruler, ShieldCheck, Sparkles } from "lucide-react";
 import { StorefrontShell } from "@/components/layout/storefront-shell";
 import { ProductCard } from "@/components/commerce/product-card";
 import { Button } from "@/components/ui/button";
 import { categories, getFeaturedProducts } from "@/domain/catalog";
+import { journalArticles } from "@/domain/journal";
 
-const featuredProducts = getFeaturedProducts();
+const featured = getFeaturedProducts().slice(0, 4);
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const projectLinks = [
-  { name: "Roofing & structure", note: "Framing, battens, treated lengths", image: "/images/demo/timber-length.svg" },
-  { name: "Furniture making", note: "Hardwoods, boards, finishes", image: "/images/demo/veneer-panel.svg" },
-  { name: "Cabinetry & fit-out", note: "Panels, edging, hardware", image: "/images/demo/plywood-sheet.svg" },
-  { name: "Decking & exterior", note: "Exterior profiles, treatment", image: "/images/demo/decking-board.svg" },
+  {
+    name: "Roofing & structure",
+    note: "Framing, battens, milled lengths",
+    href: "/categories/timber",
+    image: "/images/demo/cypress.svg",
+  },
+  {
+    name: "Furniture making",
+    note: "Hardwoods, boards, finishes",
+    href: "/categories/hardwood",
+    image: "/images/demo/oak-timber.svg",
+  },
+  {
+    name: "Cabinetry & fit-out",
+    note: "Panels, veneers, exposed edges",
+    href: "/categories/boards-panels",
+    image: "/images/demo/birch-ply.svg",
+  },
+  {
+    name: "Doors & interiors",
+    note: "Feature doors, frames, lining",
+    href: "/categories/doors-frames",
+    image: "/images/demo/walnut-door.svg",
+  },
 ];
 
 const principles = [
   {
     number: "01",
     title: "Specified clearly",
-    description: "Dimensions, unit, grade and treatment are surfaced before a purchase decision is made.",
+    description:
+      "Dimensions, selling unit, moisture and grade are surfaced together before a decision.",
     icon: Ruler,
   },
   {
     number: "02",
-    title: "Stock handled honestly",
-    description: "Availability states are explicit. Quote-required and low-stock items are never disguised as ready stock.",
+    title: "Material honesty",
+    description:
+      "Demo records are labelled. Nothing pretends to be certified stock or live inventory.",
     icon: ShieldCheck,
   },
   {
     number: "03",
-    title: "Built for real fulfilment",
-    description: "Collection and delivery workflows are designed around yard operations, not generic parcel assumptions.",
-    icon: Truck,
+    title: "Calm by design",
+    description: "A quiet, editorial interface that lets grain, tone and proportion lead.",
+    icon: Sparkles,
   },
 ];
 
 export default function Home() {
   return (
     <StorefrontShell>
-      <section className="border-b border-border bg-ivory">
-        <div className="container-editorial grid min-h-[calc(100svh-7.5rem)] grid-cols-1 lg:grid-cols-12">
-          <div className="relative flex flex-col justify-end border-b border-border px-0 py-10 sm:py-14 lg:col-span-5 lg:border-b-0 lg:border-r lg:py-16 lg:pr-12 xl:pr-16">
+      <section className="border-border bg-ivory border-b">
+        <div className="container-editorial grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-12 lg:gap-8 lg:py-20">
+          <div className="reveal-up lg:col-span-5">
             <p className="editorial-label text-walnut flex items-center gap-3">
-              <span className="inline-block h-px w-8 bg-copper" />
-              Materials / Collection 001 / Nairobi
+              <span className="bg-copper inline-block h-px w-8" />
+              Githara / Material Collection 001
             </p>
-            <h1 className="font-display mt-8 max-w-[10ch] text-[3.25rem] leading-[0.9] tracking-[-0.035em] text-forest text-balance sm:text-[4.25rem] xl:text-[5.5rem]">
-              The materials of better living.
+            <h1 className="font-display text-forest mt-6 text-[2.6rem] leading-[0.92] tracking-[-0.04em] sm:text-6xl lg:text-[4.4rem]">
+              The beauty of wood. The art of building.
             </h1>
-            <p className="mt-7 max-w-md text-[15px] leading-7 text-muted sm:text-base">
-              From carefully selected timber to beautifully crafted wood materials, find everything
-              you need to build, create and transform. Specified clearly. Priced honestly.
+            <p className="text-muted mt-6 max-w-md text-[15px] leading-7 sm:text-base">
+              A curated material atelier for thoughtful timber, boards, doors and finishes —
+              presented with the clarity and calm that good building deserves.
             </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button href="/shop" size="lg">
-                Explore the collection <ArrowRight className="h-4 w-4" />
+                Explore the collection <ArrowUpRight className="h-4 w-4" aria-hidden />
               </Button>
-              <Button href="/about" variant="secondary" size="lg">
-                About the showcase
+              <Button href="/materials" variant="secondary" size="lg">
+                Discover materials
               </Button>
             </div>
-            <div className="mt-12 flex items-end justify-between gap-6 border-t border-border/70 pt-6">
-              <div>
-                <p className="font-mono text-[10px] tracking-[0.12em] text-muted uppercase">Githara Timber Co.</p>
-                <p className="mt-1 text-sm text-forest">Retail · Trade · Yard operations</p>
-              </div>
-              <p className="hidden font-mono text-[10px] tracking-[0.08em] text-muted sm:block">
-                EST. NAIROBI, KE
-              </p>
-            </div>
+            <dl className="border-border mt-10 grid max-w-md grid-cols-3 gap-4 border-t pt-6">
+              {[
+                ["06", "Collections"],
+                ["08", "Demo records"],
+                ["04", "Material guides"],
+              ].map(([value, label]) => (
+                <div key={label}>
+                  <dt className="text-muted font-mono text-[10px] tracking-[0.12em] uppercase">
+                    {label}
+                  </dt>
+                  <dd className="font-display text-forest mt-1 text-2xl tabular-nums">{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
           <div className="relative lg:col-span-7">
-            <div className="grain-overlay relative h-[52svh] min-h-[340px] overflow-hidden bg-[#d8d0c2] sm:h-[60svh] lg:h-full">
+            <div className="relative aspect-[4/5] overflow-hidden bg-[#e8e2d7] sm:aspect-[16/11]">
               <Image
-                src="/images/demo/hero-workshop.svg"
-                alt="Illustrative timber workshop scene showing stacked natural wood materials in warm light"
+                src="/images/demo/hero-interior.svg"
+                alt="Illustrative warm timber interior with vertical grain"
                 fill
                 priority
                 className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 60vw"
+                sizes="(max-width: 1024px) 100vw, 58vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-forest/35 via-transparent to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between gap-4 p-5 sm:p-8">
-                <div className="max-w-xs rounded-[var(--radius-md)] border border-white/20 bg-forest/72 p-4 text-ivory backdrop-blur-sm">
-                  <p className="font-mono text-[10px] tracking-[0.14em] text-oak uppercase">Public showcase</p>
-                  <p className="mt-2 text-[13px] leading-6 text-ivory/85">
-                    Curated demo imagery &amp; illustrative prices. No orders, payments, or personal data.
+              <div className="from-forest/35 absolute inset-0 bg-gradient-to-t via-transparent to-transparent" />
+              <div className="absolute right-5 bottom-5 left-5 flex flex-wrap items-end justify-between gap-3">
+                <div className="bg-forest/70 border border-white/20 px-4 py-3 backdrop-blur-sm">
+                  <p className="text-oak font-mono text-[9px] tracking-[0.16em] uppercase">
+                    Material study
                   </p>
+                  <p className="text-ivory mt-1 text-sm">Oak, walnut, birch, mvule</p>
                 </div>
-                <div className="hidden items-center gap-3 text-ivory/90 sm:flex">
-                  <span className="font-mono text-[10px] tracking-[0.16em] uppercase">Scroll</span>
-                  <span className="h-px w-10 bg-ivory/50" />
-                </div>
+                <p className="text-ivory/70 font-mono text-[9px] tracking-[0.14em] uppercase">
+                  Illustrative imagery
+                </p>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-border bg-ivory">
-        <div className="container-editorial py-16 sm:py-20 lg:py-24">
-          <div className="grid gap-8 border-b border-border pb-8 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <p className="editorial-label text-walnut">01 / Collections</p>
-              <h2 className="font-display mt-4 max-w-2xl text-4xl leading-[1.0] tracking-[-0.03em] text-forest sm:text-5xl">
-                Materials organised by the work they do.
-              </h2>
-            </div>
-            <div className="lg:col-span-5 lg:pb-1">
-              <p className="max-w-md text-[15px] leading-7 text-muted lg:ml-auto">
-                Six departments, each specified with the dimensions, units and availability states that real projects depend on.
+            <div className="border-border bg-ivory absolute right-4 -bottom-4 hidden border px-4 py-3 shadow-sm sm:block lg:-right-4">
+              <p className="text-muted font-mono text-[9px] tracking-[0.14em] uppercase">
+                Atelier note
+              </p>
+              <p className="text-forest mt-1 max-w-[15rem] text-[11px] leading-5">
+                Warm light, honest grain, quiet composition.
               </p>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="mt-8 grid gap-px bg-border sm:grid-cols-2 xl:grid-cols-3">
-            {categories.map((category, index) => (
+      <section className="container-editorial py-16 sm:py-20">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p className="editorial-label text-walnut">The collections</p>
+            <h2 className="font-display text-forest mt-3 max-w-2xl text-3xl leading-[1.02] tracking-[-0.03em] sm:text-4xl">
+              A material library, arranged by intention.
+            </h2>
+          </div>
+          <Link
+            href="/shop"
+            className="text-forest decoration-copper/40 hover:decoration-copper inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4"
+          >
+            View the full catalogue <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+        </div>
+
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          {categories.map((category, index) => {
+            const featuredSize = index === 0 || index === 3;
+            return (
               <Link
                 key={category.slug}
                 href={`/categories/${category.slug}`}
-                className="group relative flex min-h-[220px] flex-col justify-between bg-ivory p-6 transition-colors duration-300 hover:bg-[#ebe6da] sm:p-7"
+                className={`group border-border bg-ivory relative overflow-hidden border ${featuredSize ? "lg:col-span-3" : "lg:col-span-2"}`}
               >
-                <div className="flex items-start justify-between gap-4">
-                  <span className="font-mono text-[11px] tabular-nums tracking-[0.08em] text-muted">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <ArrowUpRight className="h-4 w-4 text-muted transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-copper" />
-                </div>
-                <div>
-                  <h3 className="font-display text-[1.75rem] leading-tight tracking-[-0.02em] text-forest sm:text-3xl">
-                    {category.name}
-                  </h3>
-                  <p className="mt-3 max-w-[28ch] text-sm leading-6 text-muted">{category.note}</p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-[13px] font-semibold text-forest">
-                    View collection
-                    <span className="h-px w-5 bg-copper transition-all duration-300 group-hover:w-8" />
-                  </span>
+                <div
+                  className={`relative ${featuredSize ? "aspect-[16/10]" : "aspect-[4/3]"} overflow-hidden bg-[#e8e2d7]`}
+                >
+                  <Image
+                    src={category.image}
+                    alt={`${category.name} — illustrative material`}
+                    fill
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
+                  <div className="from-forest/55 via-forest/5 absolute inset-0 bg-gradient-to-t to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
+                    <div>
+                      <p className="text-ivory/70 font-mono text-[9px] tracking-[0.14em] uppercase">
+                        0{index + 1} / Collection
+                      </p>
+                      <h3 className="font-display text-ivory mt-1 text-2xl tracking-[-0.02em]">
+                        {category.name}
+                      </h3>
+                      <p className="text-ivory/75 mt-1 text-[12px]">{category.note}</p>
+                    </div>
+                    <span className="bg-ivory/10 text-ivory flex h-9 w-9 flex-none items-center justify-center rounded-full border border-white/30 backdrop-blur-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <ArrowUpRight className="h-4 w-4" aria-hidden />
+                    </span>
+                  </div>
                 </div>
               </Link>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </section>
 
-      <section className="border-b border-border bg-[#fbf9f4]">
-        <div className="container-editorial py-16 sm:py-20 lg:py-24">
-          <div className="flex flex-col gap-6 border-b border-border pb-8 sm:flex-row sm:items-end sm:justify-between">
+      <section className="border-border border-y bg-[#fbf9f4]">
+        <div className="container-editorial py-16 sm:py-20">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="editorial-label text-walnut">02 / Selected materials</p>
-              <h2 className="font-display mt-4 max-w-xl text-4xl leading-[1.0] tracking-[-0.03em] text-forest sm:text-5xl">
-                A catalogue built around specifications.
+              <p className="editorial-label text-walnut">Curated specimens</p>
+              <h2 className="font-display text-forest mt-3 max-w-2xl text-3xl leading-[1.02] tracking-[-0.03em] sm:text-4xl">
+                Considered materials. Exceptional possibilities.
               </h2>
             </div>
-            <Link
-              href="/shop"
-              className="group inline-flex items-center gap-3 text-[13px] font-semibold text-forest"
-            >
-              View all products
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-          </div>
-
-          <p className="mt-6 max-w-2xl text-sm leading-6 text-muted">
-            Curated demo records. Prices, availability and dimensions are illustrative and not live commercial offers.
-          </p>
-
-          <div className="mt-10 grid gap-x-5 gap-y-10 md:grid-cols-2 xl:grid-cols-4">
-            {featuredProducts.map((product, index) => (
-              <div key={product.slug} className="flex flex-col">
-                <p className="mb-3 font-mono text-[10px] tabular-nums tracking-[0.1em] text-muted">
-                  REF. {String(index + 1).padStart(3, "0")}
-                </p>
-                <ProductCard product={product} />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-border bg-forest text-ivory">
-        <div className="container-editorial py-16 sm:py-20 lg:py-24">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-6">
-              <p className="editorial-label text-oak">03 / Shop by project</p>
-              <h2 className="font-display mt-4 max-w-lg text-4xl leading-[1.0] tracking-[-0.03em] text-ivory sm:text-5xl">
-                Start with what you&apos;re building.
-              </h2>
-            </div>
-            <p className="max-w-md text-[15px] leading-7 text-ivory/68 lg:col-span-5 lg:col-start-8">
-              A practical way into the catalogue — find the right materials by the job at hand, then narrow by size, species and finish.
+            <p className="text-muted max-w-sm text-sm leading-6">
+              Selected records from the demonstration catalogue, each with dimension, selling unit
+              and an honest demo label.
             </p>
           </div>
+          <div className="mt-10 grid gap-x-5 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
+            {featured.map((product) => (
+              <ProductCard key={product.slug} product={product} />
+            ))}
+          </div>
+        </div>
+      </section>
 
-          <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <section className="container-editorial grid gap-8 py-16 sm:py-24 lg:grid-cols-12 lg:items-stretch">
+        <div className="relative min-h-[22rem] overflow-hidden bg-[#e8e2d7] lg:col-span-7">
+          <Image
+            src="/images/demo/oak-timber.svg"
+            alt="Illustrative oak grain study"
+            fill
+            className="object-cover"
+            sizes="(max-width: 1024px) 100vw, 58vw"
+          />
+          <div className="bg-forest/70 absolute top-5 left-5 border border-white/20 px-3 py-2 backdrop-blur-sm">
+            <p className="text-oak font-mono text-[9px] tracking-[0.14em] uppercase">
+              Material story / Oak
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-col justify-center lg:col-span-5">
+          <p className="editorial-label text-walnut">Grain as architecture</p>
+          <h2 className="font-display text-forest mt-4 text-4xl leading-[0.98] tracking-[-0.03em] sm:text-5xl">
+            Let the material set the tone.
+          </h2>
+          <p className="text-muted mt-5 text-[15px] leading-7">
+            Grain direction, tone and edge detail do as much work as any drawing. Githara treats
+            material selection as a design act: fewer species, better understood, detailed with
+            care.
+          </p>
+          <ul className="border-border text-ink/85 mt-6 space-y-3 border-t pt-6 text-sm">
+            {[
+              "Read grain and figure before specifying a finish.",
+              "Coordinate movement, moisture and fixing tolerances.",
+              "Keep a restrained palette across a whole interior.",
+            ].map((item) => (
+              <li key={item} className="flex gap-3">
+                <span className="bg-copper mt-2 h-1.5 w-1.5 flex-none rounded-full" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-7">
+            <Button
+              href="/journal/timber-in-contemporary-architecture"
+              variant="secondary"
+              size="md"
+            >
+              Open the material journal
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-border bg-ivory border-y">
+        <div className="container-editorial py-16 sm:py-20">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="editorial-label text-walnut">Shop by project</p>
+              <h2 className="font-display text-forest mt-3 max-w-xl text-3xl leading-[1.02] tracking-[-0.03em] sm:text-4xl">
+                Start from what you&apos;re making.
+              </h2>
+            </div>
+            <p className="text-muted max-w-sm text-sm leading-6">
+              Material decisions get easier when they follow the project, not the other way around.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {projectLinks.map((project) => (
               <Link
                 key={project.name}
-                href="/shop"
-                className="group relative overflow-hidden border border-white/10 bg-white/[0.03]"
+                href={project.href}
+                className="group border-border hover:border-forest/30 flex items-center gap-4 border bg-[#fbf9f4] p-4 transition-colors hover:bg-white"
               >
-                <div className="relative aspect-[4/5] overflow-hidden bg-[#2a3f37]">
-                  <Image
-                    src={project.image}
-                    alt=""
-                    fill
-                    className="object-cover opacity-70 transition-transform duration-700 ease-out group-hover:scale-[1.03] group-hover:opacity-85"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/20 to-transparent" />
+                <div className="relative h-16 w-16 flex-none overflow-hidden bg-[#e8e2d7]">
+                  <Image src={project.image} alt="" fill className="object-cover" sizes="64px" />
                 </div>
-                <div className="absolute inset-x-0 bottom-0 p-5">
-                  <p className="font-display text-2xl leading-tight tracking-[-0.01em] text-ivory">
-                    {project.name}
+                <div className="min-w-0">
+                  <h3 className="text-forest text-sm font-semibold">{project.name}</h3>
+                  <p className="text-muted mt-1 text-[12px] leading-5">{project.note}</p>
+                </div>
+                <ArrowUpRight
+                  className="text-muted group-hover:text-copper ml-auto h-4 w-4 flex-none transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden
+                />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="container-editorial grid gap-6 py-16 sm:py-20 lg:grid-cols-3">
+        <h2 className="sr-only">Studio principles</h2>
+        {principles.map((principle) => {
+          const Icon = principle.icon;
+          return (
+            <div key={principle.number} className="border-forest/15 border-t pt-5">
+              <div className="flex items-center justify-between">
+                <span className="text-muted font-mono text-[10px] tracking-[0.14em]">
+                  {principle.number}
+                </span>
+                <Icon className="text-copper h-4 w-4" aria-hidden />
+              </div>
+              <h3 className="font-display text-forest mt-4 text-2xl tracking-[-0.02em]">
+                {principle.title}
+              </h3>
+              <p className="text-muted mt-2 text-sm leading-6">{principle.description}</p>
+            </div>
+          );
+        })}
+      </section>
+
+      <section className="border-border border-t bg-[#fbf9f4]">
+        <div className="container-editorial py-16 sm:py-20">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="editorial-label text-walnut">The material journal</p>
+              <h2 className="font-display text-forest mt-3 max-w-xl text-3xl leading-[1.02] tracking-[-0.03em] sm:text-4xl">
+                Notes on timber, boards and finish.
+              </h2>
+            </div>
+            <Link
+              href="/journal"
+              className="text-forest decoration-copper/40 hover:decoration-copper inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4"
+            >
+              All guides <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {journalArticles.map((article) => (
+              <Link
+                key={article.slug}
+                href={`/journal/${article.slug}`}
+                className="group border-border bg-ivory hover:border-forest/30 flex flex-col border transition-colors"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#e8e2d7]">
+                  <Image
+                    src={article.image}
+                    alt={article.imageAlt}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    sizes="(max-width: 768px) 100vw, 25vw"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-4">
+                  <div className="text-muted flex items-center justify-between font-mono text-[9px] tracking-[0.12em] uppercase">
+                    <span>{article.guideNumber}</span>
+                    <span>{article.readTime}</span>
+                  </div>
+                  <h3 className="font-display text-forest mt-3 text-lg leading-snug tracking-[-0.01em]">
+                    {article.title}
+                  </h3>
+                  <p className="text-muted mt-2 line-clamp-3 text-[12px] leading-5">
+                    {article.excerpt}
                   </p>
-                  <p className="mt-2 text-sm text-ivory/65">{project.note}</p>
-                  <span className="mt-4 inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.02em] text-oak">
-                    Explore <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                  <span className="text-forest mt-4 inline-flex items-center gap-1.5 text-[11px] font-semibold">
+                    Read guide <ArrowRight className="h-3 w-3" aria-hidden />
                   </span>
                 </div>
               </Link>
@@ -226,75 +379,30 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-b border-border bg-ivory">
-        <div className="container-editorial grid gap-0 lg:grid-cols-12">
-          <div className="border-b border-border py-14 lg:col-span-4 lg:border-b-0 lg:border-r lg:py-20 lg:pr-12">
-            <p className="editorial-label text-walnut">04 / The Githara standard</p>
-            <h2 className="font-display mt-4 max-w-xs text-4xl leading-[1.0] tracking-[-0.03em] text-forest sm:text-5xl">
-              Built on material truth.
-            </h2>
-            <p className="mt-6 max-w-sm text-[15px] leading-7 text-muted">
-              A timber merchant earns trust in the details: honest stock, clear units, and no surprises at the yard gate.
-            </p>
-          </div>
-          <div className="lg:col-span-8 lg:py-20 lg:pl-12">
-            <div className="divide-y divide-border">
-              {principles.map(({ number, title, description, icon: Icon }) => (
-                <div key={number} className="grid gap-4 py-8 first:pt-10 sm:grid-cols-[auto_1fr] sm:gap-6 lg:first:pt-0 lg:last:pb-0">
-                  <div className="flex items-start gap-4">
-                    <span className="font-mono text-[11px] tabular-nums tracking-[0.08em] text-copper">{number}</span>
-                    <div className="mt-0.5 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-white text-forest">
-                      <Icon className="h-4 w-4" />
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold tracking-[-0.01em] text-forest">{title}</h3>
-                    <p className="mt-2 max-w-xl text-[15px] leading-7 text-muted">{description}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-[#ece7dc]">
-        <div className="container-editorial grid gap-10 py-16 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-24">
-          <div className="lg:col-span-7">
-            <p className="editorial-label text-walnut">05 / Githara Trade</p>
-            <h2 className="font-display mt-4 max-w-2xl text-4xl leading-[1.0] tracking-[-0.03em] text-forest sm:text-5xl">
-              For the people who build for a living.
-            </h2>
-            <p className="mt-6 max-w-xl text-[15px] leading-7 text-muted">
-            A concept view for contractors, carpenters and designers: organised material lists, clear specifications, and project-based selection. Presented as design direction only — no accounts or enquiries are collected.
+      <section className="bg-forest text-ivory px-4 py-20 text-center sm:py-24">
+        <div className="mx-auto max-w-3xl">
+          <p className="text-oak font-mono text-[10px] tracking-[0.24em] uppercase">
+            The Githara standard
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button href="/trade" size="lg">
-              View the trade concept <ArrowRight className="h-4 w-4" />
+          <h2 className="font-display mt-5 text-4xl leading-[0.95] tracking-[-0.03em] sm:text-6xl">
+            Built around materials. Made to last.
+          </h2>
+          <p className="text-ivory/70 mx-auto mt-5 max-w-xl text-sm leading-7 sm:text-base">
+            A curated public showcase of timber, boards and finishes — designed and engineered as a
+            portfolio project, not a live store.
+          </p>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Button href="/shop" size="lg" className="bg-ivory text-forest hover:bg-white">
+              Explore the collection
             </Button>
-            <Button href="/projects" variant="secondary" size="lg">
-              Browse project guides
+            <Button
+              href="/about"
+              size="lg"
+              variant="secondary"
+              className="text-ivory border-white/30 hover:border-white hover:bg-white/5"
+            >
+              About the project
             </Button>
-          </div>
-          </div>
-          <div className="border border-border bg-ivory p-7 sm:p-8 lg:col-span-5">
-            <p className="font-mono text-[10px] tracking-[0.14em] text-muted uppercase">Trade capabilities</p>
-            <ul className="mt-6 space-y-4">
-              {[
-                "Bulk ordering & project quantities",
-                "Negotiated pricing after approval",
-                "Formal quotations & cutting lists",
-                "Repeat orders for active sites",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-3 border-b border-border/70 pb-4 text-sm text-forest last:border-0 last:pb-0">
-                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-copper" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 text-xs leading-5 text-muted">
-              Public showcase only. No registration, pricing accounts, or personal data collection.
-            </p>
           </div>
         </div>
       </section>
