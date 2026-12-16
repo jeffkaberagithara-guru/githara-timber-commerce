@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   cacheComponents: false,
   partialPrefetching: false,
   turbopack: {
+    // Pin root to this project; a parent-directory package.json/lockfile can
+    // otherwise cause Turbopack to infer the wrong workspace root in dev.
+    root: __dirname,
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
