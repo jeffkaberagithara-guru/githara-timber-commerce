@@ -36,21 +36,30 @@ type LinkProps = CommonProps & {
   href: string;
   onClick?: () => void;
   "aria-label"?: string;
+  target?: string;
+  rel?: string;
 };
 
 export function Button(props: ButtonProps | LinkProps) {
   const { variant = "primary", size = "lg", className, children, ...rest } = props;
   const classes = cn(
-    "inline-flex items-center justify-center gap-2.5 rounded-[var(--radius-sm)] border font-semibold tracking-[0.01em] transition-all duration-200 ease-out focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+    "inline-flex items-center justify-center gap-2.5 rounded-[var(--radius-sm)] border font-semibold tracking-[0.01em] transition-all duration-200 ease-out focus-visible:ring-2 focus-visible:ring-forest/70 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
     variants[variant],
     sizes[size],
     className,
   );
 
   if ("href" in rest && typeof rest.href === "string") {
-    const { href, onClick, "aria-label": ariaLabel } = rest;
+    const { href, onClick, "aria-label": ariaLabel, target, rel } = rest;
     return (
-      <Link href={href} className={classes} onClick={onClick} aria-label={ariaLabel}>
+      <Link
+        href={href}
+        className={classes}
+        onClick={onClick}
+        aria-label={ariaLabel}
+        target={target}
+        rel={rel}
+      >
         {children}
       </Link>
     );
