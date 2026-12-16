@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { products } from "@/domain/catalog";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/design-system" },
   title: "Design system (internal)",
   description: "Internal, noindex reference for Githara Timber Co. interface primitives.",
   robots: { index: false, follow: false },
@@ -18,9 +19,9 @@ const colors = [
   ["Natural oak", "#B9875D", "bg-oak"],
   ["Burnished copper", "#A66C50", "bg-copper"],
   ["Soft sage", "#A6AA95", "bg-sage"],
-  ["Subtle surface", "#EAE5DA", "bg-subtle-surface"],
+  ["Subtle surface", "#EAE5DA", "bg-surface-subtle"],
   ["Success", "#28684F", "bg-success"],
-  ["Warning", "#986A29", "bg-warning"],
+  ["Warning", "#855A17", "bg-warning"],
   ["Danger", "#A3473F", "bg-danger"],
 ];
 
@@ -116,13 +117,12 @@ export default function DesignSystemPage() {
           </div>
         </section>
 
-
         <section>
           <h2 className="font-display text-forest text-3xl leading-tight tracking-[-0.02em]">
             Product card
           </h2>
           <p className="text-muted mt-2 text-sm leading-6">
-            Uses a fictional demo record. The add-to-cart control is wired to the server action.
+            Uses a fictional demo record. The add-to-bag control writes to local demo state only.
           </p>
           <div className="mt-5 max-w-sm">
             <ProductCard product={sampleProduct} />
