@@ -2,11 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, ArrowUpRight, Ruler, ShieldCheck, Sparkles } from "lucide-react";
+import { CraftVideo } from "@/components/layout/craft-video";
 import { StorefrontShell } from "@/components/layout/storefront-shell";
 import { ProductCard } from "@/components/commerce/product-card";
 import { Button } from "@/components/ui/button";
 import { categories, getFeaturedProducts } from "@/domain/catalog";
 import { journalArticles } from "@/domain/journal";
+import { photos } from "@/lib/media";
 
 const featured = getFeaturedProducts().slice(0, 4);
 
@@ -19,25 +21,29 @@ const projectLinks = [
     name: "Roofing & structure",
     note: "Framing, battens, milled lengths",
     href: "/categories/timber",
-    image: "/images/demo/cypress.svg",
+    image: photos.timber.src,
+    alt: photos.timber.alt,
   },
   {
     name: "Furniture making",
     note: "Hardwoods, boards, finishes",
     href: "/categories/hardwood",
-    image: "/images/demo/oak-timber.svg",
+    image: photos.joinery.src,
+    alt: photos.joinery.alt,
   },
   {
     name: "Cabinetry & fit-out",
     note: "Panels, veneers, exposed edges",
     href: "/categories/boards-panels",
-    image: "/images/demo/birch-ply.svg",
+    image: photos.cabinetry.src,
+    alt: photos.cabinetry.alt,
   },
   {
     name: "Doors & interiors",
     note: "Feature doors, frames, lining",
     href: "/categories/doors-frames",
-    image: "/images/demo/walnut-door.svg",
+    image: photos.doors.src,
+    alt: photos.doors.alt,
   },
 ];
 
@@ -108,8 +114,8 @@ export default function Home() {
           <div className="relative lg:col-span-7">
             <div className="relative aspect-[4/5] overflow-hidden bg-[#e8e2d7] sm:aspect-[16/11]">
               <Image
-                src="/images/demo/hero-interior.svg"
-                alt="Illustrative warm timber interior with vertical grain"
+                src={photos.hero.src}
+                alt={photos.hero.alt}
                 fill
                 priority
                 className="object-cover"
@@ -124,7 +130,7 @@ export default function Home() {
                   <p className="text-ivory mt-1 text-sm">Oak, walnut, birch, mvule</p>
                 </div>
                 <p className="text-ivory/70 font-mono text-[9px] tracking-[0.14em] uppercase">
-                  Illustrative imagery
+                  Photography via Unsplash
                 </p>
               </div>
             </div>
@@ -170,7 +176,7 @@ export default function Home() {
                 >
                   <Image
                     src={category.image}
-                    alt={`${category.name} — illustrative material`}
+                    alt={`${category.name} material photograph`}
                     fill
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     sizes="(max-width: 768px) 100vw, 50vw"
@@ -222,15 +228,15 @@ export default function Home() {
       <section className="container-editorial grid gap-8 py-16 sm:py-24 lg:grid-cols-12 lg:items-stretch">
         <div className="relative min-h-[22rem] overflow-hidden bg-[#e8e2d7] lg:col-span-7">
           <Image
-            src="/images/demo/oak-timber.svg"
-            alt="Illustrative oak grain study"
+            src={photos.grain.src}
+            alt={photos.grain.alt}
             fill
             className="object-cover"
             sizes="(max-width: 1024px) 100vw, 58vw"
           />
           <div className="bg-forest/70 absolute top-5 left-5 border border-white/20 px-3 py-2 backdrop-blur-sm">
             <p className="text-oak font-mono text-[9px] tracking-[0.14em] uppercase">
-              Material story / Oak
+              Material story / Natural grain
             </p>
           </div>
         </div>
@@ -289,7 +295,13 @@ export default function Home() {
                 className="group border-border hover:border-forest/30 flex items-center gap-4 border bg-[#fbf9f4] p-4 transition-colors hover:bg-white"
               >
                 <div className="relative h-16 w-16 flex-none overflow-hidden bg-[#e8e2d7]">
-                  <Image src={project.image} alt="" fill className="object-cover" sizes="64px" />
+                  <Image
+                    src={project.image}
+                    alt={project.alt}
+                    fill
+                    className="object-cover"
+                    sizes="64px"
+                  />
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-forest text-sm font-semibold">{project.name}</h3>
@@ -324,6 +336,27 @@ export default function Home() {
             </div>
           );
         })}
+      </section>
+
+      <section className="border-border border-t bg-[#ece7dc]">
+        <div className="container-editorial grid gap-8 py-16 sm:py-20 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-5">
+            <p className="editorial-label text-walnut">Craft in motion</p>
+            <h2 className="font-display text-forest mt-4 text-4xl leading-[1.0] tracking-[-0.03em] sm:text-5xl">
+              The work behind the material.
+            </h2>
+            <p className="text-muted mt-5 max-w-md text-[15px] leading-7">
+              Good timber is only the beginning. The cut, the plane, the finish and the care in
+              handling are what make a material ready for lasting work.
+            </p>
+            <p className="text-muted mt-6 font-mono text-[10px] tracking-[0.12em] uppercase">
+              Video via Pexels · illustrative
+            </p>
+          </div>
+          <div className="lg:col-span-7">
+            <CraftVideo />
+          </div>
+        </div>
       </section>
 
       <section className="border-border border-t bg-[#fbf9f4]">

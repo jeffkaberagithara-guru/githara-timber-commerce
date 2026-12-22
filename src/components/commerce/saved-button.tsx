@@ -25,7 +25,7 @@ export function SavedButton({
       aria-pressed={saved}
       aria-label={saved ? `Remove ${name} from saved materials` : `Save ${name} for later`}
       className={cn(
-        "inline-flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-sm transition-colors",
+        "inline-flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-sm transition-colors",
         tone === "light"
           ? "bg-ivory/90 text-forest border-white/40 hover:bg-white"
           : "border-border text-forest hover:border-forest/30 bg-white",

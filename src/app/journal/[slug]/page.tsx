@@ -83,7 +83,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               sizes="100vw"
             />
             <p className="bg-ivory/90 text-forest absolute bottom-4 left-4 px-3 py-1.5 font-mono text-[9px] tracking-[0.12em] uppercase">
-              Illustrative material study
+              Photography via Unsplash
             </p>
           </div>
 

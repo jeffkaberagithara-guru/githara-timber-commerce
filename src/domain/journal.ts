@@ -1,3 +1,5 @@
+import { photos } from "../lib/media.ts";
+
 export type JournalSection = {
   heading: string;
   paragraphs: string[];
@@ -26,7 +28,7 @@ export const journalArticles: JournalArticle[] = [
     title: "Understanding timber dimensions: nominal versus finished sizes.",
     excerpt:
       "Nominal and finished sizes are not the same thing. Reading thickness, width and length together with the selling unit prevents costly mis-specification.",
-    image: "/images/demo/journal-dimensions.svg",
+    image: photos.joinery.src,
     imageAlt: "Illustrative study of timber board dimensions and grain",
     pullQuote:
       "A dimension is only meaningful when it is read together with the unit it is priced in.",
@@ -68,7 +70,7 @@ export const journalArticles: JournalArticle[] = [
     title: "Choosing the right board for cabinetry.",
     excerpt:
       "Plywood, MDF, blockboard and veneered panels solve different problems. The right choice depends on span, edges, moisture and finish.",
-    image: "/images/demo/journal-cabinetry.svg",
+    image: photos.cabinetry.src,
     imageAlt: "Illustrative cabinetry panel with exposed plywood edges",
     pullQuote: "Choose the board for the job it has to do, not only for the face it shows.",
     sections: [
@@ -109,7 +111,7 @@ export const journalArticles: JournalArticle[] = [
     title: "Natural wood finishes explained.",
     excerpt:
       "Penetrating oils, hardwax finishes and film coatings change how wood wears and how grain is perceived. Understanding the trade-offs is the first step.",
-    image: "/images/demo/journal-finishes.svg",
+    image: photos.interior.src,
     imageAlt: "Illustrative finish study showing warm wood tones",
     pullQuote: "A finish is not a coat on top of the material. It changes how the material ages.",
     sections: [
@@ -150,7 +152,7 @@ export const journalArticles: JournalArticle[] = [
     title: "Timber in contemporary architecture.",
     excerpt:
       "Structural hardwoods and engineered timber assemblies are shaping calmer, warmer interiors. The detail is where timber architecture succeeds or fails.",
-    image: "/images/demo/journal-architecture.svg",
+    image: photos.hero.src,
     imageAlt: "Illustrative contemporary timber interior with vertical fins",
     pullQuote: "Timber architecture is decided at the junctions, not in the render.",
     sections: [

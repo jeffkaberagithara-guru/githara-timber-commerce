@@ -104,8 +104,8 @@ export function SiteHeader() {
               <Link
                 href="/saved"
                 className="text-muted hover:text-forest focus-visible:ring-forest/70 relative hidden min-h-11 min-w-10 items-center justify-center gap-2 px-1.5 text-[13px] font-medium transition-colors duration-300 focus-visible:ring-2 focus-visible:outline-none sm:inline-flex sm:px-2"
-                aria-label={`View saved materials, ${savedSlugs.length} saved`}
               >
+                <span className="sr-only">Saved materials, </span>
                 <Heart className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden />
                 <span className="hidden xl:inline">Saved</span>
                 <span className="text-forest inline-flex min-w-5 items-center justify-center font-mono text-[10px] tracking-[0.04em] tabular-nums">
@@ -117,8 +117,8 @@ export function SiteHeader() {
                 type="button"
                 onClick={openCart}
                 className="text-muted hover:text-forest focus-visible:ring-forest/70 relative inline-flex min-h-11 min-w-10 items-center justify-center gap-2 px-1.5 text-[13px] font-medium transition-colors duration-300 focus-visible:ring-2 focus-visible:outline-none sm:px-2"
-                aria-label={`Open demo bag, ${totalQuantity} items`}
               >
+                <span className="sr-only">Demo bag, </span>
                 <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden />
                 <span className="hidden xl:inline">Demo bag</span>
                 <span className="text-forest inline-flex min-w-5 items-center justify-center font-mono text-[10px] tracking-[0.04em] tabular-nums">
@@ -147,7 +147,7 @@ export function SiteHeader() {
             id="mobile-nav"
             aria-hidden={!menuOpen}
             inert={!menuOpen}
-            className={`border-border/70 overflow-hidden border-t transition-[max-height,opacity] duration-300 xl:hidden ${menuOpen ? "max-h-[40rem] opacity-100" : "max-h-0 border-transparent opacity-0"}`}
+            className={`border-border/70 overflow-y-auto border-t transition-[max-height,opacity] duration-300 xl:hidden ${menuOpen ? "max-h-[calc(100dvh-5rem)] opacity-100" : "max-h-0 border-transparent opacity-0"}`}
           >
             <nav aria-label="Mobile" className="flex flex-col py-5">
               {navItems.map((item, index) => {

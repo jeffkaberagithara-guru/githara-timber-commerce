@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo } from "react";
 import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { ProductCard } from "@/components/commerce/product-card";
 import { PageIntro } from "@/components/layout/page-intro";
@@ -16,11 +17,65 @@ const sorts = [
 
 type Sort = (typeof sorts)[number]["value"];
 
+const availabilities = ["in-stock", "low-stock", "quote-required"] as const;
+
+function isSort(value: string | null): value is Sort {
+  return Boolean(value && sorts.some((option) => option.value === value));
+}
+
+function isAvailability(value: string | null): value is (typeof availabilities)[number] {
+  return Boolean(value && availabilities.includes(value as (typeof availabilities)[number]));
+}
+
+function isCategorySlug(value: string | null): value is string {
+  return Boolean(value && categories.some((category) => category.slug === value));
+}
+
 export function SearchView() {
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("all");
-  const [availability, setAvailability] = useState("all");
-  const [sort, setSort] = useState<Sort>("featured");
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const query = searchParams.get("q") ?? "";
+  const categoryParam = searchParams.get("category");
+  const category = isCategorySlug(categoryParam) ? categoryParam : "all";
+  const availabilityParam = searchParams.get("availability");
+  const availability = isAvailability(availabilityParam) ? availabilityParam : "all";
+  const sortParam = searchParams.get("sort");
+  const sort = isSort(sortParam) ? sortParam : "featured";
+
+  const applyFilters = useCallback(
+    (
+      updates: {
+        query?: string;
+        category?: string;
+        availability?: string;
+        sort?: Sort;
+      },
+      mode: "push" | "replace" = "push",
+    ) => {
+      const nextQuery = updates.query ?? query;
+      const nextCategory = updates.category ?? category;
+      const nextAvailability = updates.availability ?? availability;
+      const nextSort = updates.sort ?? sort;
+      const params = new URLSearchParams(searchParams.toString());
+
+      if (nextQuery) params.set("q", nextQuery);
+      else params.delete("q");
+      if (nextCategory === "all") params.delete("category");
+      else params.set("category", nextCategory);
+      if (nextAvailability === "all") params.delete("availability");
+      else params.set("availability", nextAvailability);
+      if (nextSort === "featured") params.delete("sort");
+      else params.set("sort", nextSort);
+
+      const next = params.toString();
+      const href = next ? `${pathname}?${next}` : pathname;
+      if (mode === "replace") router.replace(href, { scroll: false });
+      else router.push(href, { scroll: false });
+    },
+    [query, category, availability, sort, searchParams, pathname, router],
+  );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -42,17 +97,19 @@ export function SearchView() {
       ? {
           key: "category",
           label: categories.find((c) => c.slug === category)?.name ?? category,
-          clear: () => setCategory("all"),
+          clear: () => applyFilters({ category: "all" }),
         }
       : null,
     availability !== "all"
       ? {
           key: "availability",
           label: availability.replace("-", " "),
-          clear: () => setAvailability("all"),
+          clear: () => applyFilters({ availability: "all" }),
         }
       : null,
-    query.trim() ? { key: "query", label: `"${query.trim()}"`, clear: () => setQuery("") } : null,
+    query.trim()
+      ? { key: "query", label: `"${query.trim()}"`, clear: () => applyFilters({ query: "" }) }
+      : null,
   ].filter(Boolean) as { key: string; label: string; clear: () => void }[];
 
   return (
@@ -72,7 +129,7 @@ export function SearchView() {
               </span>
               <input
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => applyFilters({ query: e.target.value }, "replace")}
                 placeholder="Search timber, boards, finishes…"
                 className="border-border text-forest placeholder:text-muted focus:border-forest/35 w-full border bg-white px-4 py-3 text-sm transition-colors"
               />
@@ -83,7 +140,7 @@ export function SearchView() {
               </span>
               <select
                 value={category}
-                onChange={(e) => setCategory(e.target.value)}
+                onChange={(e) => applyFilters({ category: e.target.value })}
                 className="border-border text-forest focus:border-forest/35 w-full border bg-white px-4 py-3 text-sm transition-colors"
               >
                 <option value="all">All collections</option>
@@ -100,7 +157,7 @@ export function SearchView() {
               </span>
               <select
                 value={availability}
-                onChange={(e) => setAvailability(e.target.value)}
+                onChange={(e) => applyFilters({ availability: e.target.value })}
                 className="border-border text-forest focus:border-forest/35 w-full border bg-white px-4 py-3 text-sm transition-colors"
               >
                 <option value="all">Any</option>
@@ -115,7 +172,7 @@ export function SearchView() {
               </span>
               <select
                 value={sort}
-                onChange={(e) => setSort(e.target.value as Sort)}
+                onChange={(e) => applyFilters({ sort: e.target.value as Sort })}
                 className="border-border text-forest focus:border-forest/35 w-full border bg-white px-4 py-3 text-sm transition-colors"
               >
                 {sorts.map((s) => (
@@ -128,7 +185,10 @@ export function SearchView() {
           </div>
 
           <div className="mt-5 flex flex-wrap items-center gap-2">
-            <span className="text-muted inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.12em] uppercase">
+            <span
+              aria-live="polite"
+              className="text-muted inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.12em] uppercase"
+            >
               <SlidersHorizontal className="h-3.5 w-3.5" /> {filtered.length} result
               {filtered.length === 1 ? "" : "s"}
             </span>
@@ -145,11 +205,7 @@ export function SearchView() {
             {activeFilters.length > 0 && (
               <button
                 type="button"
-                onClick={() => {
-                  setQuery("");
-                  setCategory("all");
-                  setAvailability("all");
-                }}
+                onClick={() => applyFilters({ query: "", category: "all", availability: "all" })}
                 className="text-walnut decoration-copper/30 ml-1 text-[11px] font-semibold underline underline-offset-4"
               >
                 Clear all
@@ -180,11 +236,7 @@ export function SearchView() {
             </p>
             <button
               type="button"
-              onClick={() => {
-                setQuery("");
-                setCategory("all");
-                setAvailability("all");
-              }}
+              onClick={() => applyFilters({ query: "", category: "all", availability: "all" })}
               className="text-forest decoration-copper/40 mt-5 text-sm font-semibold underline underline-offset-4"
             >
               Clear filters

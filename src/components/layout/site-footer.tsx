@@ -93,6 +93,27 @@ export function SiteFooter() {
         <div className="space-y-1">
           <p>© 2026 Githara Timber Co. Public portfolio showcase — not a live store.</p>
           <p>No accounts, no checkout, no payments, and no personal information collected.</p>
+          <p className="text-ivory/70">
+            Photography via{" "}
+            <a
+              href="https://unsplash.com"
+              target="_blank"
+              rel="noreferrer noopener"
+              className="underline decoration-white/15 underline-offset-4 hover:text-white"
+            >
+              Unsplash
+            </a>
+            . Workshop video via{" "}
+            <a
+              href="https://www.pexels.com"
+              target="_blank"
+              rel="noreferrer noopener"
+              className="underline decoration-white/15 underline-offset-4 hover:text-white"
+            >
+              Pexels
+            </a>
+            .
+          </p>
         </div>
         <p className="sm:text-right">
           Designed &amp; engineered by{" "}
