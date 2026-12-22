@@ -1,8 +1,21 @@
 # Test Results
 
-Date: 2026-12-14
+Date: 2026-12-22 (follow-up sections); original audit dated 2026-12-14
 
-## Static checks
+## 2026-12-22 follow-up checks
+
+| Command                         | Result                                                                  |
+| ------------------------------- | ----------------------------------------------------------------------- |
+| `npm run typecheck`             | Pass                                                                    |
+| `npm run lint`                  | Pass, 0 warnings                                                        |
+| `npm test`                      | Pass, 22/22 (added safe money-total test)                               |
+| `npm run build`                 | Pass; Next.js generated 50 static outputs                               |
+| Playwright route/viewport audit | 68 checks, 0 runtime errors, 0 broken images/links/headings, 0 overflow |
+| Playwright interaction audit    | 14/14 checks pass, 0 errors                                             |
+| axe-core WCAG 2.1 A/AA          | 0 violations across 11 routes                                           |
+| Adversarial `localStorage`      | 0 exceptions; invalid slugs/estimates sanitised                         |
+
+## Static checks (2026-12-14 baseline)
 
 | Command                                            | Result                                        |
 | -------------------------------------------------- | --------------------------------------------- |

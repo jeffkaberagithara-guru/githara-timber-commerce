@@ -4,8 +4,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, Minus, Plus, ShoppingBag } from "lucide-react";
 import { useCart } from "@/components/cart/cart-provider";
 import { Button } from "@/components/ui/button";
+import { calculateSafeLineTotal } from "@/domain/cart";
 import { pricingUnitLabels, type Product } from "@/domain/catalog";
-import { formatMoney, moneyFromMinor } from "@/domain/money";
+import { formatMoney } from "@/domain/money";
 import { calculateVolumeM3, estimateLineTotal, formatVolumeM3 } from "@/domain/pricing";
 
 const MAX_QUANTITY = 99;
@@ -14,6 +15,7 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
   const [dimensionIndex, setDimensionIndex] = useState(0);
   const [finishIndex, setFinishIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
+  const [quantityText, setQuantityText] = useState("1");
   const [added, setAdded] = useState(false);
   const addedTimer = useRef<number | null>(null);
   const { addItem } = useCart();
@@ -32,7 +34,7 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
     [product, dimension],
   );
   const totalEstimate = useMemo(
-    () => moneyFromMinor(unitEstimate.minor * quantity),
+    () => calculateSafeLineTotal(unitEstimate.minor, quantity),
     [unitEstimate, quantity],
   );
   const volume = useMemo(() => calculateVolumeM3(dimension, quantity), [dimension, quantity]);
@@ -40,6 +42,12 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
   function clampQuantity(next: number) {
     if (!Number.isFinite(next)) return 1;
     return Math.max(1, Math.min(MAX_QUANTITY, Math.floor(next)));
+  }
+
+  function applyQuantity(next: number) {
+    const clamped = clampQuantity(next);
+    setQuantity(clamped);
+    setQuantityText(String(clamped));
   }
 
   function handleAdd() {
@@ -148,7 +156,7 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
             <div className="border-border flex min-h-10 items-center border bg-white">
               <button
                 type="button"
-                onClick={() => setQuantity((value) => clampQuantity(value - 1))}
+                onClick={() => applyQuantity(quantity - 1)}
                 className="text-forest inline-flex h-10 w-10 items-center justify-center hover:bg-[#f5f1e8]"
                 aria-label="Decrease quantity"
               >
@@ -157,15 +165,24 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
               <input
                 id="quantity"
                 type="number"
+                inputMode="numeric"
                 min={1}
                 max={MAX_QUANTITY}
-                value={quantity}
-                onChange={(event) => setQuantity(clampQuantity(Number(event.target.value)))}
+                value={quantityText}
+                onChange={(event) => {
+                  const raw = event.target.value;
+                  setQuantityText(raw);
+                  if (/^\d{1,3}$/.test(raw)) {
+                    const parsed = Number(raw);
+                    if (parsed >= 1 && parsed <= MAX_QUANTITY) setQuantity(parsed);
+                  }
+                }}
+                onBlur={() => applyQuantity(Number(quantityText))}
                 className="text-forest min-w-0 flex-1 bg-transparent px-2 text-center font-mono text-sm tabular-nums"
               />
               <button
                 type="button"
-                onClick={() => setQuantity((value) => clampQuantity(value + 1))}
+                onClick={() => applyQuantity(quantity + 1)}
                 className="text-forest inline-flex h-10 w-10 items-center justify-center hover:bg-[#f5f1e8]"
                 aria-label="Increase quantity"
               >

@@ -19,7 +19,7 @@ Githara / The Material Atelier is a polished, art-directed public showcase that 
 - Editorial homepage and brand-led visual system (tokens, typography, layout primitives).
 - Public routes: `/`, `/shop`, `/categories/[slug]`, `/products/[slug]`, `/materials`, `/journal`, `/journal/[slug]`, `/about`, `/saved`, `/cart` (demo bag), `/search`, `/design-system` (noindex), plus concept/info pages (`/projects`, `/services`, `/trade`, `/contact`, `/help`, `/delivery`, `/returns`, `/privacy`, `/terms`).
 - Curated local demo catalogue with typed product data, six collections and eight materials (no backend).
-- Local client-side browsing: collection navigation, search dialog, filters, sorting, shareable `/shop?category=…` URLs, and product detail pages with gallery, specification table, dimension/finish configurator and unit-aware estimate.
+- Local client-side browsing: collection navigation, search dialog, filters, sorting, shareable `/shop?category=…` and `/search?q=…` URLs, and product detail pages with gallery, specification table, dimension/finish configurator and unit-aware estimate.
 - Temporary in-browser demo bag and saved shortlist (React state + `localStorage`): no order is submitted, no payment is taken, and no personal information is collected.
 - Accessible interactive surfaces: skip link, keyboard-closable search and bag overlays, focus states, labelled controls, reduced-motion support.
 - Internal design reference at `/design-system` (noindex).
@@ -56,7 +56,7 @@ npm run build
 ## Demo data & safety
 
 - All product records, prices, dimensions, technical values and availability states are **fictional/illustrative** demo data, labelled as such in the interface.
-- Demo imagery under `public/images/demo/` is original illustrative SVG artwork, not real product photography.
+- Material/interior photography is sourced from Unsplash (downloaded locally for reliability, credited in footer and `docs/design/ASSET-CREDITS.md`). The homepage includes a locally hosted workshop video sourced from Pexels. These are real reference visuals used for showcase presentation, not certified photos of the exact demo product records.
 - No real customer, supplier, stock, or financial data is included.
 - No secrets are committed. `.env.example` contains placeholders only.
 

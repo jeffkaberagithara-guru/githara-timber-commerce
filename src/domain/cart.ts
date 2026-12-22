@@ -1,5 +1,5 @@
 import { getProductBySlug, type Product } from "./catalog.ts";
-import { addMoney, multiplyMoney, zeroMoney, type Money } from "./money.ts";
+import { addMoney, moneyFromMinor, multiplyMoney, zeroMoney, type Money } from "./money.ts";
 
 export const MAX_LINE_QUANTITY = 99;
 export const MAX_CART_LINES = 20;
@@ -43,6 +43,20 @@ export type Cart = {
   itemCount: number;
   requiresQuote: boolean;
 };
+
+export function calculateSafeLineTotal(unitMinor: number, quantity: number): Money {
+  if (!Number.isSafeInteger(unitMinor) || unitMinor < 0) {
+    return zeroMoney("KES");
+  }
+  if (!Number.isSafeInteger(quantity) || quantity < 1) {
+    return zeroMoney("KES");
+  }
+  const total = unitMinor * quantity;
+  if (!Number.isSafeInteger(total)) {
+    return moneyFromMinor(Number.MAX_SAFE_INTEGER, "KES");
+  }
+  return moneyFromMinor(total, "KES");
+}
 
 export function parseQuantity(value: unknown): number | null {
   if (typeof value === "number") {

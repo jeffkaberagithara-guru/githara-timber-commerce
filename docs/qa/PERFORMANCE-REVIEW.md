@@ -8,7 +8,7 @@ Date: 2026-12-14
 - No database, authentication, payment, submission API, analytics, or third-party tracking.
 - Product/category/journal content is local TypeScript data.
 - Demo bag and saved materials use browser `localStorage` only.
-- Illustrative imagery is original SVG artwork under `public/images/demo/`, avoiding photographic payloads.
+- Product/category/editorial visuals now use remote Unsplash photography via `next/image` (AVIF/WebP optimization, responsive sizes). The homepage uses a muted, looped Pexels MP4 (`preload="metadata"`, poster) to avoid heavy eager media cost. Original SVG demo graphics remain under `public/images/demo/`.
 - Fonts are loaded through `next/font`; display/body/mono families are self-hosted by the framework.
 
 ## Build evidence
@@ -31,12 +31,25 @@ Build timings are from the local QA environment and are not production benchmark
 - Cart totals use memoized client-side resolution over a small local bag.
 - No request is made during add-to-bag, save, search, filtering, or cart quantity changes.
 
+## Lighthouse (local production, headless Chromium)
+
+Date: 2026-12-22 (`npm run start -- -p 3000`, `http://localhost:3000`)
+
+| Category       | Score |
+| -------------- | ----: |
+| Performance    |    67 |
+| Accessibility  |   100 |
+| Best practices |   100 |
+| SEO            |   100 |
+
+Key metrics: FCP 1.0s, LCP 3.5s, TBT 1140ms, CLS 0, Speed Index 2.6s, TTI 4.9s. The low performance/TBT appears environment-sensitive for a headless local run; recheck in the target deployment environment with real-device Lighthouse/field Web Vitals.
+
 ## Residual gaps
 
-- Lighthouse and Core Web Vitals were not measured; tooling was unavailable in this environment.
-- No field data, CDN, compression, cache-header, or hosting configuration was evaluated.
+- Field Core Web Vitals, CDN, compression, cache-header, and hosting configuration were not evaluated.
 - SVG artwork reduces weight but image complexity and decode cost were not profiled.
 - `overflow-x` containment on the body should not substitute for responsive testing; the audit measured document scroll width directly.
+- Automated accessibility (axe-core) passed, but no human screen-reader pass was performed.
 
 ## Conclusion
 

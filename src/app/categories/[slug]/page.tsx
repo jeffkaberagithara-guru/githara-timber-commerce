@@ -73,14 +73,14 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             <div className="relative aspect-[16/10] overflow-hidden bg-[#e8e2d7] lg:col-span-5">
               <Image
                 src={category.image}
-                alt={`${category.name} — illustrative material`}
+                alt={`${category.name} material photograph`}
                 fill
                 priority
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 40vw"
               />
               <p className="bg-ivory/90 text-forest absolute bottom-3 left-3 px-3 py-1.5 font-mono text-[9px] tracking-[0.12em] uppercase">
-                Illustrative image
+                Photography via Unsplash
               </p>
             </div>
           </div>

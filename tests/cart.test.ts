@@ -3,6 +3,7 @@ import { test } from "node:test";
 import {
   MAX_CART_LINES,
   MAX_LINE_QUANTITY,
+  calculateSafeLineTotal,
   createCartLineId,
   parseCartCookie,
   parseQuantity,
@@ -69,6 +70,13 @@ test("resolveCart returns an empty cart for no input", () => {
   assert.equal(cart.itemCount, 0);
   assert.equal(cart.subtotal.minor, 0);
   assert.equal(cart.requiresQuote, false);
+});
+
+test("calculateSafeLineTotal clamps unsafe values without throwing", () => {
+  assert.equal(calculateSafeLineTotal(640_000, 3).minor, 1_920_000);
+  assert.equal(calculateSafeLineTotal(-1, 3).minor, 0);
+  assert.equal(calculateSafeLineTotal(640_000, 0).minor, 0);
+  assert.equal(calculateSafeLineTotal(Number.MAX_SAFE_INTEGER, 2).minor, Number.MAX_SAFE_INTEGER);
 });
 
 test("parseQuantity accepts whole numbers within range", () => {

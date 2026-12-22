@@ -138,11 +138,11 @@ export function ShopView() {
                       : "border-border bg-ivory text-forest hover:border-forest/25 hover:bg-white"
                   }`}
                 >
-                  <span className="font-mono text-[10px] tabular-nums opacity-60">
+                  <span className="font-mono text-[10px] tabular-nums opacity-75">
                     0{index + 1}
                   </span>
                   <span>{entry.name}</span>
-                  <span className="font-mono text-[10px] tabular-nums opacity-60">{count}</span>
+                  <span className="font-mono text-[10px] tabular-nums opacity-75">{count}</span>
                   <ArrowUpRight
                     className="h-3.5 w-3.5 opacity-50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     aria-hidden
@@ -218,7 +218,10 @@ export function ShopView() {
           </div>
 
           <div className="mt-4 flex flex-wrap items-center gap-2">
-            <span className="text-muted inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.12em] uppercase">
+            <span
+              aria-live="polite"
+              className="text-muted inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.12em] uppercase"
+            >
               <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden /> {filtered.length} material
               {filtered.length === 1 ? "" : "s"}
             </span>

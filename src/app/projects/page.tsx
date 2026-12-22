@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { StorefrontShell } from "@/components/layout/storefront-shell";
 import { PageIntro } from "@/components/layout/page-intro";
+import { photos } from "@/lib/media";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/projects" },
@@ -17,37 +18,43 @@ const projects = [
     name: "Roofing & structure",
     note: "Framing, battens and milled lengths for structural work.",
     href: "/categories/timber",
-    image: "/images/demo/cypress.svg",
+    image: photos.timber.src,
+    alt: photos.timber.alt,
   },
   {
     name: "Furniture making",
     note: "Hardwoods and boards selected for craft and grain.",
     href: "/categories/hardwood",
-    image: "/images/demo/oak-timber.svg",
+    image: photos.joinery.src,
+    alt: photos.joinery.alt,
   },
   {
     name: "Cabinetry & fit-out",
     note: "Ply, veneer and engineered sheets for interior joinery.",
     href: "/categories/boards-panels",
-    image: "/images/demo/birch-ply.svg",
+    image: photos.cabinetry.src,
+    alt: photos.cabinetry.alt,
   },
   {
     name: "Doors & interiors",
     note: "Architectural doors, frames and interior components.",
     href: "/categories/doors-frames",
-    image: "/images/demo/walnut-door.svg",
+    image: photos.doors.src,
+    alt: photos.doors.alt,
   },
   {
     name: "Flooring",
     note: "Engineered and solid planks with wear-layer context.",
     href: "/categories/flooring",
-    image: "/images/demo/oak-flooring.svg",
+    image: photos.flooring.src,
+    alt: photos.flooring.alt,
   },
   {
     name: "Woodcraft & objects",
     note: "Small-format pieces, samples and finishing accessories.",
     href: "/categories/woodcraft",
-    image: "/images/demo/walnut-board.svg",
+    image: photos.workshop.src,
+    alt: photos.workshop.alt,
   },
 ];
 
@@ -70,7 +77,7 @@ export default function ProjectsPage() {
               <div className="relative aspect-[4/3] overflow-hidden bg-[#e8e2d7]">
                 <Image
                   src={project.image}
-                  alt={`${project.name} — illustrative material`}
+                  alt={project.alt}
                   fill
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                   sizes="(max-width: 768px) 100vw, 33vw"

@@ -2,10 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import { Trash2 } from "lucide-react";
 import { useCart } from "@/components/cart/cart-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { calculateSafeLineTotal } from "@/domain/cart";
 import {
   availabilityLabels,
   availabilityTones,
@@ -15,6 +17,44 @@ import {
 import { formatMoney, moneyFromMinor } from "@/domain/money";
 
 const MAX_LINE_QUANTITY = 99;
+
+function LineQuantityInput({
+  value,
+  label,
+  onChange,
+}: {
+  value: number;
+  label: string;
+  onChange: (next: number) => void;
+}) {
+  const [text, setText] = useState(String(value));
+
+  return (
+    <input
+      type="number"
+      inputMode="numeric"
+      min={1}
+      max={MAX_LINE_QUANTITY}
+      value={text}
+      onChange={(event) => {
+        const raw = event.target.value;
+        setText(raw);
+        if (/^\d{1,3}$/.test(raw)) {
+          const parsed = Number(raw);
+          if (parsed >= 1 && parsed <= MAX_LINE_QUANTITY) onChange(parsed);
+        }
+      }}
+      onBlur={() => {
+        const parsed = Number(text);
+        const next = Number.isFinite(parsed) && parsed >= 1 ? parsed : 1;
+        onChange(Math.min(MAX_LINE_QUANTITY, Math.floor(next)));
+        setText(String(Math.min(MAX_LINE_QUANTITY, Math.floor(next))));
+      }}
+      className="border-border text-ink mt-2 min-h-10 w-24 border bg-white px-3 py-2 font-mono text-sm tabular-nums"
+      aria-label={label}
+    />
+  );
+}
 
 export function CartView() {
   const { items, updateQuantity, removeItem, clear } = useCart();
@@ -31,13 +71,16 @@ export function CartView() {
         finish: line.finish,
         unitEstimate: moneyFromMinor(unitMinor),
         selectedEstimate: unitMinor !== product.price.minor,
-        lineTotal: moneyFromMinor(unitMinor * line.quantity),
+        lineTotal: calculateSafeLineTotal(unitMinor, line.quantity),
       },
     ];
   });
 
   const itemCount = resolved.reduce((sum, line) => sum + line.quantity, 0);
-  const subtotalMinor = resolved.reduce((sum, line) => sum + line.lineTotal.minor, 0);
+  const subtotalMinor = resolved.reduce(
+    (sum, line) => Math.min(Number.MAX_SAFE_INTEGER, sum + line.lineTotal.minor),
+    0,
+  );
 
   return (
     <section className="container-editorial py-12 sm:py-16">
@@ -94,7 +137,7 @@ export function CartView() {
                     >
                       <Image
                         src={product.image}
-                        alt={`${product.name} illustrative image`}
+                        alt={`${product.name} material photograph`}
                         fill
                         className="object-cover"
                         sizes="120px"
@@ -144,17 +187,11 @@ export function CartView() {
                           <span className="text-muted font-mono text-[10px] tracking-[0.12em] uppercase">
                             Quantity
                           </span>
-                          <input
-                            type="number"
-                            min={1}
-                            max={MAX_LINE_QUANTITY}
+                          <LineQuantityInput
+                            key={`${id}-${quantity}`}
                             value={quantity}
-                            onChange={(event) => {
-                              const next = Number(event.target.value);
-                              updateQuantity(id, Number.isFinite(next) ? Math.max(1, next) : 1);
-                            }}
-                            className="border-border text-ink mt-2 min-h-10 w-24 border bg-white px-3 py-2 font-mono text-sm tabular-nums"
-                            aria-label={`Quantity for ${product.name}`}
+                            label={`Quantity for ${product.name}`}
+                            onChange={(next) => updateQuantity(id, next)}
                           />
                         </label>
                         <div className="flex items-center gap-4">

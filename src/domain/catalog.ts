@@ -1,4 +1,5 @@
 import { moneyFromMajor, type Money } from "./money.ts";
+import { photos } from "../lib/media.ts";
 
 export type Availability = "in-stock" | "low-stock" | "quote-required";
 export type PricingUnit = "linear-metre" | "square-metre" | "sheet" | "item";
@@ -79,7 +80,7 @@ export const categories: Category[] = [
     note: "Structural lengths and milled sections.",
     description:
       "Framing, battens and milled lengths. Grade, moisture content and treatment are illustrative in this showcase.",
-    image: "/images/demo/category-timber.svg",
+    image: photos.timber.src,
   },
   {
     slug: "hardwood",
@@ -87,7 +88,7 @@ export const categories: Category[] = [
     note: "Boards selected for craft and grain.",
     description:
       "Dense hardwoods for furniture, joinery and interiors, presented with species and dimension notes.",
-    image: "/images/demo/category-hardwood.svg",
+    image: photos.grain.src,
   },
   {
     slug: "boards-panels",
@@ -95,7 +96,7 @@ export const categories: Category[] = [
     note: "Ply, veneer and engineered sheets.",
     description:
       "Sheet materials for cabinetry, fit-out and panel work, sold by the sheet unless a cutting service is agreed.",
-    image: "/images/demo/category-boards-panels.svg",
+    image: photos.boards.src,
   },
   {
     slug: "doors-frames",
@@ -103,7 +104,7 @@ export const categories: Category[] = [
     note: "Architectural doors and interior components.",
     description:
       "Door blanks, frames and interior components. Profile and finish availability would be confirmed before production.",
-    image: "/images/demo/category-doors-frames.svg",
+    image: photos.doors.src,
   },
   {
     slug: "flooring",
@@ -111,7 +112,7 @@ export const categories: Category[] = [
     note: "Boards and planks for floors.",
     description:
       "Engineered and solid flooring presented with wear-layer and finish context for specification.",
-    image: "/images/demo/category-flooring.svg",
+    image: photos.flooring.src,
   },
   {
     slug: "woodcraft",
@@ -119,7 +120,7 @@ export const categories: Category[] = [
     note: "Objects, offcuts and finishing pieces.",
     description:
       "Small-format woodcraft, sample pieces and finishing accessories to complete a project.",
-    image: "/images/demo/category-woodcraft.svg",
+    image: photos.joinery.src,
   },
 ];
 
@@ -160,7 +161,7 @@ export const products: Product[] = [
       { name: "Natural matte oil", swatchHex: "#B9875D" },
     ],
     size: { thicknessMm: 25, widthMm: 150, lengthMm: 2400 },
-    image: "/images/demo/oak-timber.svg",
+    image: photos.grain.src,
     featured: true,
   },
   {
@@ -193,7 +194,7 @@ export const products: Product[] = [
     ],
     finishes: [{ name: "Raw sanded", swatchHex: "#EDE5D5" }],
     size: { thicknessMm: 18, widthMm: 1220, lengthMm: 2440 },
-    image: "/images/demo/birch-ply.svg",
+    image: photos.boards.src,
     featured: true,
   },
   {
@@ -224,7 +225,7 @@ export const products: Product[] = [
       { name: "Sanded", swatchHex: "#C9A273" },
     ],
     size: { thicknessMm: 50, widthMm: 150, lengthMm: 2400 },
-    image: "/images/demo/mvule-plank.svg",
+    image: photos.texture.src,
     featured: true,
   },
   {
@@ -260,7 +261,7 @@ export const products: Product[] = [
       { name: "Satin lacquer", swatchHex: "#8A6247" },
     ],
     size: { thicknessMm: 44, widthMm: 900, lengthMm: 2100 },
-    image: "/images/demo/walnut-door.svg",
+    image: photos.doors.src,
     featured: true,
   },
   {
@@ -297,7 +298,7 @@ export const products: Product[] = [
       { name: "White oiled", swatchHex: "#E2D6C1" },
     ],
     size: { thicknessMm: 15, widthMm: 190, lengthMm: 1900 },
-    image: "/images/demo/oak-flooring.svg",
+    image: photos.flooring.src,
     featured: true,
   },
   {
@@ -326,7 +327,7 @@ export const products: Product[] = [
       { name: "Fumed oak veneer", swatchHex: "#8A6C4C" },
     ],
     size: { thicknessMm: 18, widthMm: 1220, lengthMm: 2440 },
-    image: "/images/demo/oak-veneer.svg",
+    image: photos.interior.src,
   },
   {
     slug: "treated-cypress-framing",
@@ -352,7 +353,7 @@ export const products: Product[] = [
     ],
     finishes: [{ name: "Planed", swatchHex: "#D4BE92" }],
     size: { thicknessMm: 50, widthMm: 100, lengthMm: 3000 },
-    image: "/images/demo/cypress.svg",
+    image: photos.timber.src,
   },
   {
     slug: "walnut-serving-board",
@@ -381,7 +382,7 @@ export const products: Product[] = [
       { name: "Natural wax", swatchHex: "#6B523D" },
     ],
     size: { thicknessMm: 25, widthMm: 300, lengthMm: 450 },
-    image: "/images/demo/walnut-board.svg",
+    image: photos.cabinetry.src,
   },
 ];
 

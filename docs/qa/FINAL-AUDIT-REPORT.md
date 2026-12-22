@@ -66,7 +66,6 @@ Interaction evidence:
 - Lighthouse/Core Web Vitals, cross-browser, physical-device, and real screen-reader testing were not performed.
 - No automated component/E2E framework is committed; browser evidence came from CDP scripts kept outside the repository.
 - Screenshots were captured but not adjudicated image-by-image in this workflow; structural geometry was used for automated overflow checks.
-- Advanced `/search` filters remain local state rather than URL state.
 - Production canonical/sitemap host requires `NEXT_PUBLIC_SITE_URL`; the fallback is localhost.
 - The tablet-range header intentionally uses the menu instead of the desktop nav.
 
@@ -75,5 +74,31 @@ Interaction evidence:
 1. Run Lighthouse and a screen-reader pass in the target deployment environment.
 2. Set `NEXT_PUBLIC_SITE_URL` to the final host before launch.
 3. Add Playwright or equivalent CI coverage for the interaction scenarios proven manually here.
-4. Optionally URL-sync advanced search filters and add an `aria-live` result count.
-5. Have a human review the 34 retained screenshots for visual polish.
+4. Have a human review the 34 retained screenshots for visual polish.
+
+## 2026-12-22 follow-up audit
+
+**Verdict: pass** for the public showcase scope; all newly found defects fixed and retested.
+
+Additional defects fixed (see `docs/qa/ISSUE-LOG.md` QA-021–QA-025):
+
+1. Node-native unit test alias resolution (`@/lib` -> relative `../lib/media.ts`); `npm test` now passes 22/22.
+2. Critical untrusted-`localStorage` crash (`RangeError`) and unknown-slug count inflation; hydration now sanitises all bag/saved entries and clamps all money math via `calculateSafeLineTotal`.
+3. Advanced `/search` filters now URL-synced with Back/Forward and UTM preservation; `aria-live` result counts on `/search` and `/shop`.
+4. axe-core WCAG 2.1 A/AA violations: footer credit contrast (3.8:1), `/shop` chip numeral contrast (3.92:1), header Saved/bag accessible-name/visible-label mismatch.
+5. UX polish: workshop video play/pause with reduced-motion support, distinct product gallery views, smoother quantity input editing, 44 px saved button and scrollable short-viewport mobile menu.
+
+Follow-up verification:
+
+| Check                              | Result                                                               |
+| ---------------------------------- | -------------------------------------------------------------------- |
+| `npm run typecheck`                | Pass                                                                 |
+| `npm run lint`                     | Pass, 0 warnings                                                     |
+| `npm test`                         | 22/22 pass                                                           |
+| `npm run build`                    | Pass, 50 static outputs                                              |
+| Playwright route/viewport audit    | 68 checks, 0 runtime errors, 0 broken images/links/headings/overflow |
+| Playwright interaction audit       | 14/14 checks pass, 0 errors                                          |
+| axe-core WCAG 2.1 A/AA (11 routes) | 0 violations                                                         |
+| Adversarial `localStorage` probe   | 0 exceptions; 2 valid cart lines retained                            |
+
+Residual limits unchanged except that search URL state is now implemented; visual screenshots were captured but still require human aesthetic review.

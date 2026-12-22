@@ -1,5 +1,36 @@
 # Progress Log - Githara Timber Co.
 
+## 2026-12-22 - Follow-up hardening, URL state and accessibility
+
+### Direction
+
+- Acted as a site user and tester across all routes, viewports and interactive flows; fixed confirmed defects and polished accessibility/interaction quality without changing the public-showcase scope.
+
+### Completed
+
+- Fixed the broken `npm test` run: domain modules now import `../lib/media.ts` relative to source instead of the `@/lib` alias that Node's native TypeScript test runner cannot resolve.
+- Hardened local demo-bag/saved hydration: unknown slugs, excessive line counts, oversized quantities and unsafe unit estimates are rejected; `calculateSafeLineTotal` guarantees totals stay within safe-integer bounds in the drawer, cart view and purchase panel. Previously, tampered `localStorage` could throw `RangeError` and crash the entire app.
+- URL-synced advanced `/search` filters (`q`, `category`, `availability`, `sort`) with Back/Forward support, unknown/UTM parameter preservation, push for discrete changes and replace for typing; added `aria-live` result counts on `/search` and `/shop`.
+- Improved quantity inputs on product and cart pages so clearing/typing numbers is natural and values clamp on blur.
+- Added distinct crops/positions to product gallery views, 44 px saved buttons, a scrollable short-viewport mobile menu, a pause/play control for the homepage workshop video (respecting `prefers-reduced-motion`), and a distinct accessible name for the search-dialog input.
+- Fixed WCAG 2.1 A/AA issues found by axe-core: footer credit contrast, shop collection-chip numeral contrast, and header control accessible-name/visible-label mismatch.
+
+### Tests/checks run (actual)
+
+- `npm run typecheck` => pass
+- `npm run lint` => pass, 0 warnings
+- `npm test` => 22/22 pass
+- `npm run build` => pass (50 generated static outputs)
+- Playwright route audit => 68 route/viewport combinations, 0 runtime errors, 0 broken images, 0 overflow, 0 heading defects, 0 broken internal links
+- Playwright interaction audit => all 14 checks pass (dialogs, focus trap, URL state, variants, estimates, mobile nav, responsive overflow)
+- axe-core WCAG 2.1 A/AA audit => 0 violations across 11 routes
+- Adversarial `localStorage` probe => 0 exceptions; invalid slugs/estimates sanitised
+
+### Notes / limits
+
+- Catalogue data, prices, dimensions, technical values and availability remain fictional/illustrative demo content.
+- No accounts, checkout, payments, personal-data collection or deployment were added.
+
 ## 2026-12-14 - Comprehensive QA audit and hardening
 
 ### Direction

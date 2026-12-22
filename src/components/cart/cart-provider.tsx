@@ -10,7 +10,8 @@ import {
   type ReactNode,
 } from "react";
 import { usePathname } from "next/navigation";
-import { createCartLineId } from "@/domain/cart";
+import { createCartLineId, MAX_CART_LINES, MAX_LINE_QUANTITY } from "@/domain/cart";
+import { getProductBySlug } from "@/domain/catalog";
 
 export type CartItem = {
   id: string;
@@ -42,39 +43,44 @@ type CartContextValue = {
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
-const MAX_QTY = 99;
+const MAX_QTY = MAX_LINE_QUANTITY;
 const CART_STORAGE_KEY = "githara.demoBag.v1";
 const SAVED_STORAGE_KEY = "githara.saved.v1";
+const MAX_UNIT_ESTIMATE_MINOR = Math.floor(Number.MAX_SAFE_INTEGER / (MAX_QTY * MAX_CART_LINES));
+
+function cleanOptionalText(value: unknown, maxLength = 120): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const trimmed = value.trim();
+  return trimmed ? trimmed.slice(0, maxLength) : undefined;
+}
 
 function sanitizeItems(value: unknown): CartItem[] {
   if (!Array.isArray(value)) return [];
   const seen = new Set<string>();
   const result: CartItem[] = [];
   for (const entry of value) {
+    if (result.length >= MAX_CART_LINES) break;
     if (!entry || typeof entry !== "object") continue;
     const record = entry as Record<string, unknown>;
-    const slug = typeof record.slug === "string" ? record.slug.trim() : "";
-    if (!slug) continue;
-    const dimensionLabel =
-      typeof record.dimensionLabel === "string" ? record.dimensionLabel : undefined;
-    const finish = typeof record.finish === "string" ? record.finish : undefined;
+    const slug = cleanOptionalText(record.slug, 120);
+    if (!slug || !getProductBySlug(slug)) continue;
+    const dimensionLabel = cleanOptionalText(record.dimensionLabel);
+    const finish = cleanOptionalText(record.finish);
     const id = createCartLineId({ slug, dimensionLabel, finish });
     if (seen.has(id)) continue;
     const rawQty = typeof record.quantity === "number" ? record.quantity : 1;
-    const quantity = Math.max(1, Math.min(MAX_QTY, Math.floor(rawQty) || 1));
+    if (!Number.isFinite(rawQty)) continue;
+    const quantity = Math.max(1, Math.min(MAX_QTY, Math.floor(rawQty)));
+    const rawEstimate = record.unitEstimateMinor;
+    const unitEstimateMinor =
+      typeof rawEstimate === "number" &&
+      Number.isSafeInteger(rawEstimate) &&
+      rawEstimate >= 0 &&
+      rawEstimate <= MAX_UNIT_ESTIMATE_MINOR
+        ? rawEstimate
+        : undefined;
     seen.add(id);
-    result.push({
-      id,
-      slug,
-      quantity,
-      dimensionLabel,
-      finish,
-      unitEstimateMinor:
-        typeof record.unitEstimateMinor === "number" &&
-        Number.isSafeInteger(record.unitEstimateMinor)
-          ? record.unitEstimateMinor
-          : undefined,
-    });
+    result.push({ id, slug, quantity, dimensionLabel, finish, unitEstimateMinor });
   }
   return result;
 }
@@ -83,7 +89,10 @@ function sanitizeSlugs(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
   return Array.from(
     new Set(
-      value.filter((entry): entry is string => typeof entry === "string" && entry.length > 0),
+      value
+        .filter((entry): entry is string => typeof entry === "string")
+        .map((entry) => entry.trim())
+        .filter((entry) => entry.length > 0 && Boolean(getProductBySlug(entry))),
     ),
   );
 }

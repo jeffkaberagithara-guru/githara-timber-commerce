@@ -51,6 +51,6 @@ Expected: 21/21 tests pass; build generates static/SSG routes with no server act
 ## Constraints and risks
 
 - All business facts, prices, dimensions and availability are fictional and visibly labelled illustrative.
-- Demo imagery is original illustrative SVG artwork, not real product photography.
+- Photography is sourced from Unsplash and the homepage workshop clip from Pexels (credited). Original SVG demo graphics remain in `public/images/demo/`.
 - No secrets or real customer/supplier data; `.env.example` placeholders only.
 - Browser-based visual and accessibility audits still require a real browser run.

@@ -86,7 +86,7 @@ export function SearchDialog({ isOpen, onClose }: { isOpen: boolean; onClose: ()
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search by name, category, species or SKU…"
-            aria-label="Search materials"
+            aria-label="Search the catalogue"
             className="text-forest placeholder:text-muted min-h-12 w-full bg-transparent py-3 text-sm"
           />
         </div>

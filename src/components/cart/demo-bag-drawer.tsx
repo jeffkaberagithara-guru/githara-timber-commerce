@@ -5,8 +5,9 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { useCart } from "@/components/cart/cart-provider";
+import { calculateSafeLineTotal } from "@/domain/cart";
 import { getProductBySlug } from "@/domain/catalog";
-import { formatMoney, moneyFromMinor } from "@/domain/money";
+import { formatMoney } from "@/domain/money";
 import { Button } from "@/components/ui/button";
 import { useDialogFocus } from "@/lib/use-dialog-focus";
 
@@ -33,7 +34,7 @@ export function DemoBagDrawer() {
       return {
         ...item,
         product,
-        lineTotal: moneyFromMinor(unitMinor * item.quantity),
+        lineTotal: calculateSafeLineTotal(unitMinor, item.quantity),
       };
     })
     .filter(Boolean) as Array<{
@@ -44,13 +45,14 @@ export function DemoBagDrawer() {
     finish?: string;
     unitEstimateMinor?: number;
     product: NonNullable<ReturnType<typeof getProductBySlug>>;
-    lineTotal: ReturnType<typeof moneyFromMinor>;
+    lineTotal: ReturnType<typeof calculateSafeLineTotal>;
   }>;
 
-  const subtotal = lines.reduce((sum, l) => ({ ...sum, minor: sum.minor + l.lineTotal.minor }), {
-    minor: 0,
-    currency: "KES" as const,
-  });
+  const subtotalMinor = lines.reduce(
+    (sum, line) => Math.min(Number.MAX_SAFE_INTEGER, sum + line.lineTotal.minor),
+    0,
+  );
+  const subtotal = { minor: subtotalMinor, currency: "KES" as const };
 
   return (
     <div

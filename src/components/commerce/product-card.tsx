@@ -25,7 +25,7 @@ export function ProductCard({ product }: { product: Product }) {
         >
           <Image
             src={product.image}
-            alt={`${product.name} — illustrative material placeholder`}
+            alt={`${product.name} material photograph`}
             fill
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
             sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw"

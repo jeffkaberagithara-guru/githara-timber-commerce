@@ -5,6 +5,7 @@ import { ArrowUpRight, Code2 } from "lucide-react";
 import { StorefrontShell } from "@/components/layout/storefront-shell";
 import { PageIntro } from "@/components/layout/page-intro";
 import { Button } from "@/components/ui/button";
+import { photos } from "@/lib/media";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
@@ -45,8 +46,8 @@ export default function AboutPage() {
           </h2>
           <div className="relative mt-8 aspect-[4/3] overflow-hidden bg-[#e8e2d7]">
             <Image
-              src="/images/demo/journal-architecture.svg"
-              alt="Illustrative timber interior study"
+              src={photos.interior.src}
+              alt={photos.interior.alt}
               fill
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 40vw"
